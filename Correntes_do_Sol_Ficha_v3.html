@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordo Realitas — Fichas | Correntes do Sol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=UnifrakturMaguntia&family=UnifrakturCook:wght@700&family=Pirata+One&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+    <style>
+:root{--filigree:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M6 114 V32 Q6 6 32 6 H114'/%3E%3Cpath d='M14 114 V38 Q14 14 38 14 H114' stroke-width='0.8'/%3E%3Cpath d='M24 44 Q24 24 44 24 Q58 24 58 36 Q58 46 48 46 Q40 46 40 38'/%3E%3Cpath d='M70 6 Q74 18 86 18 M6 70 Q18 74 18 86' stroke-width='1.2'/%3E%3Ccircle cx='68' cy='11' r='2.6' fill='black'/%3E%3Ccircle cx='11' cy='68' r='2.6' fill='black'/%3E%3Ccircle cx='96' cy='11' r='1.6' fill='black'/%3E%3Ccircle cx='11' cy='96' r='1.6' fill='black'/%3E%3C/g%3E%3Cpath fill='black' d='M34 34 l3.4 -12 l3.4 12 l12 3.4 l-12 3.4 l-3.4 12 l-3.4 -12 l-12 -3.4z'/%3E%3Cpath fill='black' d='M20 100 v-12 M15 94 h10' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");}
+/* ============ TEMAS (6 paletas) ============ */
+:root, body[data-theme="dourado"] {
+    --bg-color:#080808; --surface-color:#121214; --surface-card:#1a1a1e; --primary:#d4af37; --primary-hover:#f3c653;
+    --accent:#8c6516; --primary-dim:rgba(212,175,55,.14); --primary-glow:rgba(212,175,55,.35);
+    --text-light:#f4f4f5; --text-muted:#a8a8b0; --border:#3f320b; --on-primary:#121214; --frame:#5a4410; --linen:#14110a; --hi:#fae8b4;
+}
+body[data-theme="verde"] {
+    --bg-color:#060d08; --surface-color:#0d1811; --surface-card:#12201a; --primary:#8fd19e; --primary-hover:#b9efc5;
+    --accent:#2f6b45; --primary-dim:rgba(143,209,158,.14); --primary-glow:rgba(143,209,158,.32);
+    --text-light:#eef5ee; --text-muted:#9db5a3; --border:#29503a; --on-primary:#06120a; --frame:#2c5a3e; --linen:#0e1912; --hi:#f1f8ef;
+}
+body[data-theme="rosa"] {
+    --bg-color:#0b0714; --surface-color:#140d22; --surface-card:#1c1230; --primary:#ec4899; --primary-hover:#f472b6;
+    --accent:#7c3aed; --primary-dim:rgba(236,72,153,.15); --primary-glow:rgba(236,72,153,.38);
+    --text-light:#f5eefc; --text-muted:#b8a3d4; --border:#4c2b78; --on-primary:#1a0518; --frame:#5b2a86; --linen:#140c24; --hi:#f0abfc;
+}
+body[data-theme="vermelho"] {
+    --bg-color:#070304; --surface-color:#120708; --surface-card:#1b0b0e; --primary:#e11d2e; --primary-hover:#ff4757;
+    --accent:#7f1d1d; --primary-dim:rgba(225,29,46,.16); --primary-glow:rgba(225,29,46,.4);
+    --text-light:#f7eded; --text-muted:#c9a3a6; --border:#5c141c; --on-primary:#ffffff; --frame:#6b1424; --linen:#190a0d; --hi:#ffd2d2;
+}
+body[data-theme="azul"] {
+    --bg-color:#04070d; --surface-color:#0a1220; --surface-card:#0f1a2e; --primary:#5aa2f5; --primary-hover:#93c5fd;
+    --accent:#1d4ed8; --primary-dim:rgba(90,162,245,.14); --primary-glow:rgba(90,162,245,.35);
+    --text-light:#eaf1fb; --text-muted:#9db3d1; --border:#1e3b6a; --on-primary:#04101f; --frame:#1e3f7a; --linen:#0a1424; --hi:#dbeafe;
+}
+body[data-theme="cinza"] {
+    --bg-color:#060607; --surface-color:#111113; --surface-card:#19191c; --primary:#d4d4d8; --primary-hover:#ffffff;
+    --accent:#71717a; --primary-dim:rgba(212,212,216,.12); --primary-glow:rgba(212,212,216,.28);
+    --text-light:#f4f4f5; --text-muted:var(--text-muted); --border:#3f3f46; --on-primary:#0a0a0b; --frame:#3a3a40; --linen:#101012; --hi:#ffffff;
+}
+body { --text-color: var(--on-primary); --text-secondary:#27272a; --accent-line: color-mix(in srgb, var(--primary) 45%, transparent); }
+
+/* ============ FONTES / FORMAS POR LAYOUT ============ */
+body[data-layout="reliquario"] { --font-body:'Cormorant Garamond', Georgia, serif; --font-title:'UnifrakturMaguntia', cursive; --r-sm:8px; --r-md:18px; --fs:17.5px; }
+body[data-layout="contrato"]   { --font-body:'Cormorant Garamond', Georgia, serif; --font-title:'Playfair Display', Georgia, serif; --r-sm:2px; --r-md:3px; --fs:17px; }
+body[data-layout="terminal"]   { --font-body:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; --font-title:'IBM Plex Mono', monospace; --r-sm:6px; --r-md:10px; --fs:14.5px; }
+
+
+/* ============ OPÇÕES DE FONTE DOS TÍTULOS ============ */
+body[data-font="death"]     { --font-title:'Pirata One', 'UnifrakturCook', cursive; }
+body[data-font="graffiti"]  { --font-title:'Sedgwick Ave Display', 'Permanent Marker', cursive; }
+body[data-font="gotejante"] { --font-title:'Playfair Display', Georgia, serif; }
+body[data-font="vampire"]   { --font-title:'UnifrakturCook', 'UnifrakturMaguntia', cursive; }
+body[data-font]:not([data-font="padrao"]) .banner h1,
+body[data-font]:not([data-font="padrao"]) .home-welcome h2,
+body[data-font]:not([data-font="padrao"]) .view > h2.page-title,
+body[data-font]:not([data-font="padrao"]) .sheet-container h2,
+body[data-font]:not([data-font="padrao"]) :is(.sheet-view-section > h3, .box > h3, .last-card h3, .card-system h3) {
+    font-family:var(--font-title); font-style:normal; font-weight:400; text-transform:none; letter-spacing:.02em;
+}
+body[data-font="death"] .banner h1, body[data-font="death"] .home-welcome h2, body[data-font="death"] .view > h2.page-title, body[data-font="death"] .sheet-container h2 { text-transform:uppercase; letter-spacing:.05em; }
+body[data-font="graffiti"] .banner h1, body[data-font="graffiti"] .home-welcome h2, body[data-font="graffiti"] .view > h2.page-title { text-transform:uppercase; letter-spacing:.04em; text-shadow:3px 3px 0 #000, 0 0 18px var(--primary-glow); }
+body[data-font="graffiti"] .banner h1 { transform:rotate(-1.5deg); }
+body[data-font="graffiti"] .banner h1::before { content:"★ "; font-size:.5em; vertical-align:.7em; color:var(--primary); }
+body[data-font="graffiti"] .banner h1::after { content:" ★"; font-size:.5em; vertical-align:.7em; color:var(--primary); }
+body[data-font="gotejante"] .banner h1, body[data-font="gotejante"] .home-welcome h2 { text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+body[data-font="gotejante"] .banner { position:relative; }
+body[data-font="gotejante"] .banner::after { content:""; position:absolute; left:6%; right:6%; bottom:-24px; height:34px; background:var(--primary); pointer-events:none; z-index:3; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M10 0v15a3 3 0 0 0 6 0V0zM40 0v25a3.2 3.2 0 0 0 6.4 0V0zM70 0v9a3 3 0 0 0 6 0V0zM98 0v20a3.6 3.6 0 0 0 7.2 0V0z'/%3E%3Ccircle cx='43.2' cy='31' r='3.2'/%3E%3C/svg%3E") repeat-x top left/120px 34px; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M10 0v15a3 3 0 0 0 6 0V0zM40 0v25a3.2 3.2 0 0 0 6.4 0V0zM70 0v9a3 3 0 0 0 6 0V0zM98 0v20a3.6 3.6 0 0 0 7.2 0V0z'/%3E%3Ccircle cx='43.2' cy='31' r='3.2'/%3E%3C/svg%3E") repeat-x top left/120px 34px; filter:drop-shadow(0 0 5px var(--primary-glow)); }
+body[data-font="vampire"] .banner h1 { font-size:3.3rem; }
+body[data-font="vampire"] .home-welcome h2 { font-size:3rem; }
+body[data-font="death"] .banner h1 { font-size:3rem; }
+.font-grid { display:grid; gap:.9rem; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); margin-bottom:1.8rem; }
+.font-card { background:var(--surface-card); border:1px solid var(--border); border-radius:var(--r-md); padding:.9rem; cursor:pointer; position:relative; text-align:left; color:var(--text-light); transition:.2s; }
+.font-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+.font-card.on { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary), 0 0 20px var(--primary-glow); }
+.font-card .sample { display:block; font-size:1.9rem; line-height:1.15; color:var(--hi); margin:.2rem 0 .5rem; min-height:2.2rem; overflow-wrap:anywhere; }
+.font-card b { display:block; color:var(--primary); font-size:1rem; }
+.font-card small { color:var(--text-muted); font-size:.8rem; display:block; }
+
+/* ============ BASE ============ */
+* { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; }
+body { font-family:var(--font-body); font-size:var(--fs,16px); background:var(--bg-color); color:var(--text-light); min-height:100vh; line-height:1.5; }
+button,input,select,textarea { font-family:inherit; font-size:inherit; color:inherit; }
+button { cursor:pointer; }
+h1,h2,h3,h4 { font-weight:700; }
+input[type=text],input[type=number],select,textarea {
+    width:100%; background:var(--bg-color); color:var(--text-light); border:1px solid var(--border);
+    border-radius:var(--r-sm); padding:.6rem .75rem; transition:border-color .2s, box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-dim); }
+textarea { resize:vertical; line-height:1.45; }
+select option { background:var(--surface-color); color:var(--text-light); }
+input[type=range] { padding:0; border:none; background:transparent; accent-color:var(--primary); box-shadow:none; }
+input::placeholder, textarea::placeholder { color:color-mix(in srgb, var(--text-muted) 70%, transparent); }
+label { display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; color:var(--primary); margin-bottom:.3rem; font-weight:700; }
+.form-group { margin-bottom:1rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.btn-primary { background:var(--primary); color:var(--on-primary); border:1px solid var(--primary); padding:.65rem 1.25rem; border-radius:var(--r-sm); font-weight:700; transition:.2s; }
+.btn-primary:hover { background:var(--primary-hover); box-shadow:0 0 18px var(--primary-glow); }
+.btn-secondary { background:transparent; color:var(--primary); border:1px solid var(--border); padding:.6rem 1rem; border-radius:var(--r-sm); font-weight:600; transition:.2s; }
+.btn-secondary:hover { border-color:var(--primary); background:var(--primary-dim); }
+.btn-secondary.danger, .btn-danger { color:#ef4444; border-color:#7f1d1d; }
+.btn-secondary.danger:hover { background:rgba(239,68,68,.12); border-color:#ef4444; }
+.row-end { display:flex; justify-content:flex-end; gap:.6rem; flex-wrap:wrap; margin-top:1.5rem; }
+.row-between { display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; margin-top:1.5rem; }
+
+/* ============ CASCA (moldura, cabeçalho, nav) ============ */
+.app { padding:22px 14px 40px; }
+.frame { position:relative; max-width:1060px; margin:0 auto; }
+.corner, .term-bar { display:none; }
+.banner { text-align:center; padding:1.3rem 1rem; }
+.banner .kicker { font-size:.72rem; letter-spacing:.32em; text-transform:uppercase; color:var(--primary); margin-bottom:.3rem; }
+.banner h1 { font-family:var(--font-title); font-size:2.7rem; line-height:1.1; color:var(--hi); text-shadow:0 2px 8px rgba(0,0,0,.8), 0 0 22px var(--primary-glow); font-weight:400; }
+.banner .sub { margin-top:.35rem; color:var(--text-muted); font-style:italic; font-size:.95rem; }
+.site-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:.4rem; margin:1rem 0 1.4rem; }
+.site-nav button { background:transparent; border:1px solid transparent; color:var(--text-light); padding:.5rem 1.1rem; border-radius:var(--r-sm); font-weight:600; letter-spacing:.06em; transition:.2s; }
+.site-nav button:hover { color:var(--primary); }
+.site-nav button.active { color:var(--on-primary); background:var(--primary); }
+main { position:relative; z-index:2; }
+.view { display:none; }
+.view.active { display:block; animation:viewIn .28s ease; }
+@keyframes viewIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.footer-note { text-align:center; color:var(--text-muted); font-size:.75rem; margin-top:1.6rem; letter-spacing:.1em; }
+
+/* ============ CAIXAS / PAINÉIS ============ */
+.box, .sheet-container, .sheet-view-section, .sub-list-section, .resource-tracker-card, .xp-bar-container, .attr-box, .saved-item, .card-system, .theme-card, .layout-card {
+    background:var(--surface-card); border:1px solid var(--border); border-radius:var(--r-md);
+}
+.box { padding:1.4rem; }
+.sheet-container { padding:1.6rem; }
+.sheet-container h2 { color:var(--primary); font-family:var(--font-title); font-size:1.6rem; font-weight:400; }
+.sheet-view-section { background:var(--bg-color); padding:1.25rem; margin-bottom:1.25rem; border-radius:var(--r-sm); }
+.sheet-view-section h3, .box h3 { color:var(--primary); font-size:1.1rem; margin-bottom:.75rem; border-bottom:1px solid var(--border); padding-bottom:.3rem; }
+.sub-list-section { background:var(--bg-color); padding:1rem; margin-bottom:1.5rem; border-radius:var(--r-sm); }
+.sub-item-row { display:flex; gap:.5rem; margin-top:.5rem; }
+.profile-desc-box { background:var(--primary-dim); border-left:4px solid var(--primary); padding:1rem; margin-bottom:1.5rem; border-radius:0 var(--r-sm) var(--r-sm) 0; color:var(--text-light); line-height:1.4; }
+.view > h2.page-title { color:var(--primary); font-family:var(--font-title); font-size:1.9rem; font-weight:400; margin-bottom:.4rem; }
+.page-sub { color:var(--text-muted); margin-bottom:1.3rem; }
+
+/* ============ HOME ============ */
+.home-grid { display:grid; gap:1.2rem; grid-template-columns:1fr; }
+.home-welcome { text-align:center; padding:1.8rem 1.2rem; }
+.home-welcome .kicker { font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; color:var(--primary); font-weight:700; }
+.home-welcome h2 { font-family:var(--font-title); font-weight:400; font-size:2.6rem; color:var(--hi); margin:.3rem 0 .6rem; text-shadow:0 0 20px var(--primary-glow); }
+.home-welcome p { font-style:italic; color:var(--text-muted); max-width:520px; margin:0 auto; line-height:1.55; }
+.tag { display:inline-block; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--on-primary); background:var(--primary); padding:.15rem .6rem; border-radius:999px; font-weight:700; }
+.last-card { display:flex; gap:1.1rem; align-items:flex-start; }
+.last-card .info { flex:1; min-width:0; }
+.last-card h3 { border:none; margin:.4rem 0 .1rem; padding:0; font-size:1.5rem; color:var(--hi); }
+.meta { color:var(--text-muted); font-size:.9rem; }
+.mini-bar { height:9px; background:var(--bg-color); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin:.15rem 0 .5rem; }
+.mini-bar i { display:block; height:100%; width:0; background:var(--primary); }
+.mini-bar.pd i { background:var(--accent); filter:brightness(1.5); }
+.mini-bar.xp i { background:linear-gradient(90deg,var(--accent),var(--primary)); }
+.mini-label { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); display:flex; justify-content:space-between; }
+.last-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
+.empty-state { text-align:center; padding:1.6rem 1rem; color:var(--text-muted); }
+.empty-state .btn-primary { margin-top:1rem; }
+.action-list { display:grid; gap:.55rem; }
+.action-btn { display:flex; align-items:center; gap:.8rem; text-align:left; background:var(--bg-color); border:1px solid var(--border); color:var(--text-light); padding:.75rem .9rem; border-radius:var(--r-sm); transition:.2s; width:100%; }
+.action-btn:hover { border-color:var(--primary); background:var(--primary-dim); transform:translateX(3px); }
+.action-btn b { display:block; color:var(--primary); font-size:.95rem; }
+.action-btn small { color:var(--text-muted); font-size:.78rem; }
+.action-btn .ico { font-size:1.25rem; width:1.6rem; text-align:center; color:var(--primary); }
+
+/* ============ AVATAR / IMAGEM ============ */
+.avatar-frame { position:relative; width:150px; aspect-ratio:1/1; border-radius:var(--r-sm); overflow:hidden; border:2px solid var(--primary); background:#000; flex-shrink:0; box-shadow:0 0 22px var(--primary-glow); }
+.avatar-frame[data-aspect="3:4"] { aspect-ratio:3/4; }
+.avatar-frame[data-aspect="4:3"] { aspect-ratio:4/3; width:200px; }
+.avatar-frame img { width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
+.avatar-frame .ph { position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; color:var(--text-muted); font-size:.8rem; padding:.5rem; }
+.avatar-frame.empty .ph { display:flex; }
+.avatar-frame.empty img { display:none; }
+.avatar-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.6rem; }
+.avatar-actions .btn-secondary, .avatar-actions label.btn-secondary { padding:.35rem .7rem; font-size:.8rem; margin:0; text-transform:none; letter-spacing:0; cursor:pointer; display:inline-block; }
+.avatar-uploader { display:flex; gap:1.1rem; align-items:flex-start; flex-wrap:wrap; background:var(--bg-color); border:1px solid var(--border); border-radius:var(--r-sm); padding:1rem; }
+.char-head { display:flex; gap:1.4rem; align-items:flex-start; flex-wrap:wrap; margin-bottom:1.4rem; }
+.char-head .who { flex:1; min-width:230px; }
+.char-head h2 { font-size:2rem !important; color:var(--hi) !important; line-height:1.1; margin-bottom:.2rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+.chip-attr { background:var(--bg-color); border:1px solid var(--border); padding:.4rem .9rem; border-radius:var(--r-sm); text-align:center; }
+.chip-attr small { display:block; color:var(--text-muted); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; }
+.chip-attr strong { color:var(--primary); font-size:1.1rem; }
+
+/* ============ ATRIBUTOS / PERÍCIAS / LISTAS ============ */
+.attributes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1rem 0 1.4rem; }
+.attr-box { padding:1rem; text-align:center; background:var(--bg-color); border-radius:var(--r-sm); }
+.attr-box h4 { margin-bottom:.5rem; color:var(--primary); }
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:.5rem; }
+.skill-row { background:var(--surface-card); border:1px solid var(--border); padding:.55rem .8rem; border-radius:var(--r-sm); display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.skill-name-block { display:flex; align-items:center; gap:.4rem; flex:1; min-width:0; }
+.skill-name { font-weight:600; font-size:.92rem; }
+.skill-formula { display:flex; align-items:center; gap:.4rem; flex-shrink:0; }
+.skill-select { width:auto; padding:.25rem .45rem; font-size:.85rem; border-radius:4px; background:var(--bg-color); color:var(--primary); border:1px solid var(--border); }
+.plus-symbol { color:var(--primary); font-weight:700; }
+.attr-badge { background:var(--primary-dim); border:1px solid var(--primary); color:var(--primary); padding:.2rem .5rem; border-radius:4px; font-size:.78rem; font-weight:600; min-width:88px; text-align:center; }
+.oficio-input { padding:.25rem .45rem; font-size:.82rem; width:115px; background:var(--bg-color); }
+.dynamic-list { list-style:none; margin-top:.75rem; }
+.dynamic-list li { background:var(--surface-card); border:1px solid var(--border); padding:.75rem; border-radius:var(--r-sm); display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.5rem; font-size:.92rem; gap:1rem; }
+.dynamic-list li.fixed-ability { border-color:var(--primary); background:var(--primary-dim); }
+.ability-content strong, .ritual-content strong, .inv-item-content strong, .relation-content strong { color:var(--primary); display:block; margin-bottom:.25rem; font-size:1rem; }
+.ability-content p, .ritual-content p, .inv-item-content p, .relation-content p { color:var(--text-muted); font-size:.88rem; line-height:1.4; white-space:pre-line; }
+.relation-circles { display:flex; align-items:center; gap:.75rem; margin-top:.5rem; }
+.circle-checkbox { width:22px; height:22px; border-radius:50%; border:2px solid var(--border); background:var(--bg-color); display:flex; align-items:center; justify-content:center; transition:.2s; }
+.circle-checkbox.checked { border-color:var(--primary); background:var(--primary-dim); box-shadow:0 0 8px var(--primary-glow); }
+.relation-subtitle { font-size:.85rem; font-weight:700; color:var(--primary); margin-top:.3rem; display:block; }
+.item-actions { display:flex; gap:.5rem; align-items:center; }
+.btn-edit { color:#60a5fa; background:transparent; border:none; }
+.btn-delete { color:#ef4444; background:transparent; border:none; font-weight:700; }
+.resource-tracker-card { background:var(--bg-color); padding:1rem; text-align:center; border-radius:var(--r-sm); }
+.resource-controls { display:flex; justify-content:center; gap:.5rem; margin-top:.5rem; }
+.resource-controls button { background:var(--surface-card); border:1px solid var(--border); color:var(--primary); min-width:38px; height:34px; border-radius:var(--r-sm); font-weight:700; }
+.resource-controls button:hover { border-color:var(--primary); background:var(--primary-dim); }
+.xp-bar-container { background:var(--bg-color); padding:1rem; margin:1.4rem 0; border-radius:var(--r-sm); }
+.xp-progress-bar { width:100%; height:16px; background:var(--surface-color); border-radius:8px; overflow:hidden; margin:.5rem 0 .75rem; border:1px solid var(--border); }
+.xp-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--primary)); width:0; transition:width .3s ease; }
+.xp-controls { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+.affinity-section { border-radius:var(--r-sm); padding:1.25rem; margin-bottom:1.25rem; display:none; transition:all .3s ease; }
+.affinity-conhecimento { background:rgba(255,215,0,.08); border:2px solid #ffd700; box-shadow:0 0 12px rgba(255,215,0,.2); }
+.affinity-sangue { background:rgba(255,0,0,.08); border:2px solid #ff2222; box-shadow:0 0 12px rgba(255,0,0,.2); }
+.affinity-energia { background:rgba(155,81,224,.08); border:2px solid #9b51e0; box-shadow:0 0 12px rgba(155,81,224,.3); }
+.affinity-morte { background:rgba(20,20,20,.9); border:2px solid #2e7d32; box-shadow:0 0 12px rgba(46,125,50,.3); }
+.affinity-select { background:var(--bg-color); color:#fff; border:1px solid var(--border); padding:.75rem; border-radius:var(--r-sm); width:100%; margin-top:.5rem; }
+.grid-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.2rem; margin-top:1rem; }
+.card-system { padding:1.5rem; cursor:pointer; transition:.2s; }
+.card-system:hover { border-color:var(--primary); transform:translateY(-3px); box-shadow:0 6px 20px var(--primary-glow); }
+.card-system h3 { color:var(--primary); margin-bottom:.5rem; border:none; }
+.card-system p { color:var(--text-muted); font-size:.92rem; }
+
+/* ============ LISTA DE FICHAS ============ */
+.toolbar { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1.1rem; }
+.toolbar input[type=text] { flex:1; min-width:180px; }
+.saved-list { display:grid; gap:.8rem; }
+.saved-item { padding:.9rem; display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.saved-main { display:flex; gap:.9rem; align-items:center; cursor:pointer; flex:1; min-width:220px; }
+.saved-thumb { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--primary); background:#000; flex-shrink:0; }
+.saved-thumb.ph { display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700; font-size:1.3rem; }
+.saved-main strong { font-size:1.1rem; color:var(--hi); }
+.saved-actions { display:flex; gap:.4rem; flex-wrap:wrap; }
+.saved-actions button { background:var(--bg-color); border:1px solid var(--border); color:var(--primary); padding:.35rem .7rem; border-radius:var(--r-sm); font-size:.85rem; }
+.saved-actions button:hover { border-color:var(--primary); }
+.saved-actions button.danger { color:#ef4444; border-color:#7f1d1d; }
+
+/* ============ APARÊNCIA ============ */
+.theme-grid, .layout-grid { display:grid; gap:.9rem; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); margin-bottom:1.8rem; }
+.theme-card, .layout-card { padding:.9rem; cursor:pointer; transition:.2s; position:relative; text-align:left; color:var(--text-light); }
+.theme-card:hover, .layout-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+.theme-card.on, .layout-card.on { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary), 0 0 20px var(--primary-glow); }
+.theme-card .sw { display:flex; height:46px; border-radius:var(--r-sm); overflow:hidden; margin-bottom:.6rem; border:1px solid rgba(255,255,255,.15); }
+.theme-card .sw i { flex:1; }
+.theme-card b, .layout-card b { display:block; color:var(--hi); font-size:1.05rem; }
+.theme-card small, .layout-card small { color:var(--text-muted); font-size:.8rem; display:block; margin-top:.1rem; }
+.on-mark { position:absolute; top:.6rem; right:.7rem; font-size:.7rem; background:var(--primary); color:var(--on-primary); padding:.1rem .5rem; border-radius:99px; font-weight:700; display:none; }
+.on .on-mark { display:block; }
+.lp { height:118px; border-radius:var(--r-sm); margin-bottom:.6rem; position:relative; overflow:hidden; background:var(--bg-color); border:1px solid var(--border); }
+.lp-rel { border:5px solid var(--frame); border-radius:12px; }
+.lp-rel .a { position:absolute; left:8%; right:8%; top:8%; height:18%; border:1.5px double var(--primary); background:var(--surface-card); }
+.lp-rel .b { position:absolute; left:8%; right:8%; top:31%; height:9%; border:1px solid var(--border); }
+.lp-rel .c { position:absolute; left:8%; top:46%; width:24%; bottom:8%; background:var(--surface-card); border-radius:7px; border:1px solid var(--border); }
+.lp-rel .d { position:absolute; left:36%; right:8%; top:46%; bottom:8%; background:var(--primary-dim); border-radius:9px; border:1px solid var(--primary); }
+.lp-con { border-color:var(--accent-line); }
+.lp-con::before, .lp-con::after { content:""; position:absolute; width:26px; height:26px; border:1.5px solid var(--primary); }
+.lp-con::before { left:6px; top:6px; border-right:none; border-bottom:none; border-radius:9px 0 0 0; }
+.lp-con::after { right:6px; bottom:6px; border-left:none; border-top:none; border-radius:0 0 9px 0; }
+.lp-con .a { position:absolute; left:20%; right:20%; top:22%; height:3px; background:var(--hi); border-radius:2px; }
+.lp-con .b { position:absolute; left:30%; right:30%; top:34%; height:1px; background:var(--primary); }
+.lp-con .c { position:absolute; left:22%; right:22%; top:50%; height:7px; background:var(--primary-dim); }
+.lp-con .d { position:absolute; left:22%; right:22%; top:64%; height:7px; background:var(--primary-dim); }
+.lp-term .bar { position:absolute; left:0; right:0; top:0; height:20px; background:color-mix(in srgb, var(--primary) 55%, #0a0a0a); }
+.lp-term .bar i { position:absolute; bottom:0; width:34px; height:13px; background:var(--surface-card); border-radius:5px 5px 0 0; left:8px; }
+.lp-term .bar i + i { left:48px; }
+.lp-term .a { position:absolute; left:8px; top:30px; width:34px; height:34px; border:1.5px solid var(--primary); background:var(--surface-card); }
+.lp-term .b { position:absolute; left:50px; right:8px; top:32px; height:5px; background:var(--primary-dim); }
+.lp-term .c { position:absolute; left:50px; right:8px; top:44px; height:5px; background:var(--primary-dim); }
+.lp-term .d { position:absolute; left:8px; right:8px; top:74px; bottom:8px; border:1.5px solid color-mix(in srgb, var(--text-light) 55%, transparent); }
+
+/* ============ MODAIS ============ */
+.modal { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.78); display:flex; align-items:center; justify-content:center; padding:14px; }
+.modal[hidden], .fs[hidden] { display:none; }
+.modal-card { background:var(--surface-color); border:1px solid var(--primary); border-radius:var(--r-md); padding:1.1rem; width:min(430px, 100%); max-height:94vh; overflow:auto; box-shadow:0 10px 50px #000; }
+.modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:.8rem; color:var(--hi); font-size:1.1rem; }
+.x { background:transparent; border:1px solid var(--border); color:var(--text-light); width:34px; height:34px; border-radius:50%; font-size:1rem; }
+.ie-aspects { display:flex; gap:.4rem; margin-bottom:.8rem; }
+.ie-aspects button { flex:1; background:var(--bg-color); border:1px solid var(--border); color:var(--text-light); padding:.4rem; border-radius:var(--r-sm); font-size:.85rem; }
+.ie-aspects button.on { background:var(--primary); color:var(--on-primary); border-color:var(--primary); font-weight:700; }
+.ie-stage { position:relative; margin:0 auto; overflow:hidden; background:#000; border:2px solid var(--primary); border-radius:var(--r-sm); touch-action:none; cursor:grab; user-select:none; }
+.ie-stage:active { cursor:grabbing; }
+.ie-stage img { position:absolute; left:0; top:0; transform-origin:0 0; max-width:none; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.ie-stage::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) 33.3% 0/1px 100% no-repeat, linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) 66.6% 0/1px 100% no-repeat, linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) 0 33.3%/100% 1px no-repeat, linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) 0 66.6%/100% 1px no-repeat; }
+.ie-zoom { display:flex; align-items:center; gap:.6rem; margin:.9rem 0 .3rem; color:var(--primary); font-weight:700; }
+.hint { color:var(--text-muted); font-size:.78rem; text-align:center; }
+.modal-actions { display:flex; justify-content:flex-end; gap:.5rem; margin-top:1rem; flex-wrap:wrap; }
+.fs { position:fixed; inset:0; z-index:120; background:#000; display:flex; align-items:center; justify-content:center; overflow:auto; }
+.fs img { max-width:100%; max-height:100%; object-fit:contain; cursor:zoom-in; }
+.fs.zoomed { align-items:flex-start; justify-content:flex-start; }
+.fs.zoomed img { max-width:none; max-height:none; width:200%; cursor:zoom-out; }
+.fs .x { position:fixed; top:14px; right:14px; z-index:5; background:rgba(0,0,0,.6); width:42px; height:42px; }
+#toastBox { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:150; display:flex; flex-direction:column; gap:.5rem; align-items:center; width:min(92vw,420px); pointer-events:none; }
+.toast { background:var(--surface-color); border:1px solid var(--primary); color:var(--text-light); padding:.7rem 1rem; border-radius:var(--r-sm); box-shadow:0 8px 30px #000; font-size:.92rem; animation:viewIn .25s ease; text-align:center; }
+
+/* ============ LAYOUT 1: RELICÁRIO (moldura de renda, banner, painéis) ============ */
+body[data-layout="reliquario"] { background:radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--frame) 40%, transparent), transparent 70%), var(--bg-color); }
+body[data-layout="reliquario"] .frame {
+    padding:36px 30px 28px; border:22px solid transparent;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+        linear-gradient(var(--linen), var(--linen)),
+        radial-gradient(circle at 12px 11px, var(--frame) 10.5px, transparent 11.5px),
+        radial-gradient(circle at 12px 11px, var(--frame) 10.5px, transparent 11.5px),
+        radial-gradient(circle at 11px 12px, var(--frame) 10.5px, transparent 11.5px),
+        radial-gradient(circle at 11px 12px, var(--frame) 10.5px, transparent 11.5px),
+        linear-gradient(var(--frame), var(--frame));
+    background-size:auto, auto, auto, 24px 22px, 24px 22px, 22px 24px, 22px 24px, calc(100% - 22px) calc(100% - 22px);
+    background-position:0 0, 0 0, 0 0, top left, bottom left, top left, top right, center;
+    background-repeat:repeat, repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, no-repeat;
+    background-origin:padding-box, padding-box, padding-box, border-box, border-box, border-box, border-box, border-box;
+    background-clip:padding-box, padding-box, padding-box, border-box, border-box, border-box, border-box, border-box;
+    box-shadow:0 0 60px rgba(0,0,0,.8);
+}
+body[data-layout="reliquario"] .frame::after { content:""; position:absolute; inset:-14px; border:2px dotted rgba(255,255,255,.2); border-radius:6px; pointer-events:none; }
+body[data-layout="reliquario"] .banner { border:3px double var(--border); background:radial-gradient(circle at 18% 50%, var(--primary-dim), transparent 55%), repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 6px, transparent 6px 12px), var(--surface-color); box-shadow:inset 0 0 0 5px var(--surface-color), inset 0 0 0 6px var(--border); }
+body[data-layout="reliquario"] .banner h1 { font-size:3.1rem; }
+body[data-layout="reliquario"] .site-nav { border:3px double var(--border); background:var(--surface-color); padding:.55rem; margin:1.1rem 0 1.6rem; gap:.2rem 1.4rem; }
+body[data-layout="reliquario"] .site-nav button { font-size:1.15rem; letter-spacing:.12em; border:none; border-bottom:2px solid transparent; border-radius:0; background:transparent; padding:.3rem .6rem; }
+body[data-layout="reliquario"] .site-nav button.active { background:transparent; color:var(--primary); border-bottom-color:var(--primary); }
+body[data-layout="reliquario"] .chain-border { position:relative; border:2px solid var(--border); box-shadow:0 8px 30px rgba(0,0,0,.5); }
+body[data-layout="reliquario"] .chain-border::before { content:"⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓"; position:absolute; top:-13px; left:5%; width:90%; font-size:10px; letter-spacing:4px; color:var(--primary); text-align:center; overflow:hidden; white-space:nowrap; opacity:.7; }
+body[data-layout="reliquario"] .box { border-width:2px; background:radial-gradient(circle at 10% 0, var(--primary-dim), transparent 38%), var(--surface-card); box-shadow:0 8px 26px rgba(0,0,0,.45); }
+body[data-layout="reliquario"] .home-last { border-radius:26px; }
+body[data-layout="reliquario"] .home-actions { border-radius:30px 30px 30px 30px / 24px 24px 24px 24px; }
+body[data-layout="reliquario"] .home-welcome { border-radius:26px; }
+body[data-layout="reliquario"] .home-welcome h2::first-letter { color:var(--primary); font-size:1.15em; }
+body[data-layout="reliquario"] .btn-primary, body[data-layout="reliquario"] .btn-secondary { font-size:1.05rem; }
+@media (min-width:860px) {
+    body[data-layout="reliquario"] .home-grid { grid-template-columns:270px 1fr; grid-template-areas:"actions welcome" "actions last"; align-items:start; }
+    body[data-layout="reliquario"] .home-actions { grid-area:actions; }
+    body[data-layout="reliquario"] .home-welcome { grid-area:welcome; }
+    body[data-layout="reliquario"] .home-last { grid-area:last; }
+}
+
+/* ============ LAYOUT 2: CONTRATO (filigrana, linhas finas, estrelas) ============ */
+body[data-layout="contrato"] { background:radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 55%), #000; }
+body[data-layout="contrato"] .frame { padding:52px 40px 34px; background:var(--bg-color); border:1px solid var(--accent-line); box-shadow:inset 0 0 0 7px var(--bg-color), inset 0 0 0 8px var(--accent-line), 0 0 70px rgba(0,0,0,.9); }
+body[data-layout="contrato"] .corner { display:block; position:absolute; width:96px; height:96px; background:var(--primary); pointer-events:none; z-index:3; -webkit-mask:var(--filigree) center/contain no-repeat; mask:var(--filigree) center/contain no-repeat; filter:drop-shadow(0 0 6px var(--primary-glow)); }
+body[data-layout="contrato"] .c-tl { left:6px; top:6px; }
+body[data-layout="contrato"] .c-tr { right:6px; top:6px; transform:scaleX(-1); }
+body[data-layout="contrato"] .c-bl { left:6px; bottom:6px; transform:scaleY(-1); }
+body[data-layout="contrato"] .c-br { right:6px; bottom:6px; transform:scale(-1,-1); }
+body[data-layout="contrato"] .frame::before { content:"✦"; position:absolute; right:56px; top:46px; font-size:26px; color:var(--hi); text-shadow:0 0 14px var(--primary); }
+body[data-layout="contrato"] .frame::after { content:"✦"; position:absolute; left:50px; bottom:60px; font-size:15px; color:var(--hi); text-shadow:0 0 10px var(--primary); }
+body[data-layout="contrato"] .banner { padding:.6rem 1rem 1rem; }
+body[data-layout="contrato"] .banner .kicker { letter-spacing:.5em; font-size:.66rem; color:var(--text-muted); }
+body[data-layout="contrato"] .banner h1 { font-style:italic; font-weight:600; font-size:3.4rem; letter-spacing:.02em; background:linear-gradient(180deg,#fff 10%, var(--primary) 120%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 0 14px var(--primary-glow)); }
+body[data-layout="contrato"] .banner .sub { letter-spacing:.35em; text-transform:uppercase; font-size:.7rem; font-style:normal; }
+body[data-layout="contrato"] .site-nav { margin:.4rem 0 1.8rem; padding:.45rem 0; border-top:1px solid var(--accent-line); border-bottom:1px solid var(--accent-line); gap:.2rem .6rem; position:relative; }
+body[data-layout="contrato"] .site-nav button { text-transform:uppercase; letter-spacing:.24em; font-size:.74rem; border-radius:0; padding:.35rem .9rem; }
+body[data-layout="contrato"] .site-nav button.active { background:transparent; color:var(--hi); text-shadow:0 0 10px var(--primary); border-bottom:1px solid var(--primary); }
+body[data-layout="contrato"] .box, body[data-layout="contrato"] .sheet-container { border-color:var(--accent-line); background:color-mix(in srgb, var(--surface-card) 70%, #000); box-shadow:inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--accent-line); padding:1.8rem 1.6rem; }
+body[data-layout="contrato"] .chain-border { border:1px solid var(--accent-line); }
+body[data-layout="contrato"] .home-welcome h2 { font-style:italic; font-weight:600; letter-spacing:.02em; }
+body[data-layout="contrato"] .btn-primary, body[data-layout="contrato"] .btn-secondary { text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; }
+body[data-layout="contrato"] .tag { border-radius:0; }
+body[data-layout="contrato"] .sheet-container h2, body[data-layout="contrato"] .view > h2.page-title { font-style:italic; font-weight:600; }
+body[data-layout="contrato"] .sheet-view-section h3, body[data-layout="contrato"] .box h3 { text-transform:uppercase; letter-spacing:.18em; font-size:.85rem; }
+@media (min-width:860px) { body[data-layout="contrato"] .home-grid { max-width:760px; margin:0 auto; } }
+
+/* ============ LAYOUT 3: TERMINAL (janela retrô com abas) ============ */
+body[data-layout="terminal"] { background:radial-gradient(ellipse at 50% 0, var(--primary-dim), transparent 60%), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), var(--bg-color); }
+body[data-layout="terminal"] .frame { background:var(--surface-color); border:1px solid var(--accent-line); border-radius:14px; overflow:hidden; box-shadow:0 0 50px rgba(0,0,0,.85), 0 0 0 1px #000; }
+body[data-layout="terminal"] .term-bar { display:flex; align-items:flex-end; justify-content:space-between; padding:12px 16px 0; background:color-mix(in srgb, var(--primary) 52%, #0a0a0a); }
+body[data-layout="terminal"] .term-bar .tabs { display:flex; gap:.4rem; }
+body[data-layout="terminal"] .term-bar .tab { background:var(--surface-color); color:var(--text-light); padding:.5rem 1rem; border-radius:12px 12px 0 0; font-size:.85rem; letter-spacing:.04em; }
+body[data-layout="terminal"] .term-bar .dots { display:flex; gap:.4rem; padding-bottom:.7rem; }
+body[data-layout="terminal"] .term-bar .dots i { width:15px; height:15px; border-radius:50%; background:#e7e7e7; }
+body[data-layout="terminal"] .term-bar .dots i:nth-child(2) { background:color-mix(in srgb, var(--primary) 75%, #fff 5%); }
+body[data-layout="terminal"] .term-bar .dots i:nth-child(3) { background:#0a0a0a; }
+body[data-layout="terminal"] .frame > header, body[data-layout="terminal"] .frame > main, body[data-layout="terminal"] .frame > .footer-note { padding-left:20px; padding-right:20px; }
+body[data-layout="terminal"] .frame > main { padding-bottom:12px; }
+body[data-layout="terminal"] .banner { text-align:left; padding:1.1rem 0 .3rem; }
+body[data-layout="terminal"] .banner h1 { font-size:2.1rem; font-weight:600; text-transform:lowercase; letter-spacing:-.02em; }
+body[data-layout="terminal"] .banner h1::after { content:"!"; }
+body[data-layout="terminal"] .banner .kicker { letter-spacing:.14em; }
+body[data-layout="terminal"] .banner .sub { font-style:normal; }
+body[data-layout="terminal"] .site-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:.8rem 0 1.2rem; }
+body[data-layout="terminal"] .site-nav button { background:color-mix(in srgb, var(--primary) 55%, var(--surface-card)); color:var(--on-primary); border-radius:10px; padding:.7rem .4rem; font-weight:600; letter-spacing:0; font-size:.88rem; }
+body[data-layout="terminal"] .site-nav button.active { background:var(--primary); box-shadow:0 0 0 2px var(--surface-color), 0 0 0 3px var(--primary); }
+body[data-layout="terminal"] .box, body[data-layout="terminal"] .sheet-container { border:2px solid color-mix(in srgb, var(--text-light) 55%, transparent); border-radius:3px; background:var(--bg-color); }
+body[data-layout="terminal"] .chain-border::before { display:none; }
+body[data-layout="terminal"] .sheet-view-section { border:2px solid color-mix(in srgb, var(--text-light) 55%, transparent); border-radius:2px; padding-top:0; overflow:hidden; }
+body[data-layout="terminal"] .sheet-view-section > h3, body[data-layout="terminal"] .box > h3 { background:color-mix(in srgb, var(--text-light) 85%, #000); color:#0b0b0b; margin:0 -1.25rem .9rem; padding:.4rem .9rem; border:none; font-size:.85rem; }
+body[data-layout="terminal"] .sheet-container h2, body[data-layout="terminal"] .view > h2.page-title { font-size:1.4rem; text-transform:lowercase; }
+body[data-layout="terminal"] .avatar-frame { border-radius:4px; }
+body[data-layout="terminal"] .box:has(> h3) { padding-top:0; overflow:hidden; }
+body[data-layout="terminal"] .home-welcome { text-align:left; padding:1.2rem; }
+body[data-layout="terminal"] .home-welcome h2 { font-size:1.7rem; }
+body[data-layout="terminal"] .home-welcome p { margin:0; }
+body[data-layout="terminal"] .tag { border-radius:3px; }
+@media (min-width:860px) {
+    body[data-layout="terminal"] .home-grid { grid-template-columns:360px 1fr; grid-template-areas:"last welcome" "last actions"; align-items:start; }
+    body[data-layout="terminal"] .home-last { grid-area:last; }
+    body[data-layout="terminal"] .home-welcome { grid-area:welcome; }
+    body[data-layout="terminal"] .home-actions { grid-area:actions; }
+    body[data-layout="terminal"] .last-card { flex-direction:column; }
+}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:640px) {
+    .app { padding:10px 8px 30px; }
+    .form-row { grid-template-columns:1fr; }
+    .attributes-grid { grid-template-columns:1fr; }
+    .banner h1 { font-size:2.1rem !important; }
+    .sheet-container { padding:1.1rem; }
+    .skills-grid { grid-template-columns:1fr; }
+    .last-card { flex-direction:column; }
+    body[data-layout="reliquario"] .frame { padding:24px 14px 20px; border-width:18px; }
+    body[data-layout="reliquario"] .frame::after { inset:-11px; }
+    body[data-layout="contrato"] .frame { padding:40px 16px 26px; }
+    body[data-layout="contrato"] .corner { width:58px; height:58px; }
+    body[data-layout="contrato"] .frame::before { right:34px; top:30px; }
+    body[data-layout="terminal"] .site-nav { grid-template-columns:repeat(2,1fr); }
+    body[data-layout="terminal"] .frame > header, body[data-layout="terminal"] .frame > main, body[data-layout="terminal"] .frame > .footer-note { padding-left:12px; padding-right:12px; }
+    .char-head { flex-direction:column; }
+}
+@media (prefers-reduced-motion: reduce) { .view.active { animation:none; } }
+
+    </style>
+</head>
+<body data-layout="reliquario" data-theme="dourado" data-font="padrao">
+<script>try{var __u=JSON.parse(localStorage.getItem('ordem_ui')||'{}');if(__u.theme)document.body.dataset.theme=__u.theme;if(__u.layout)document.body.dataset.layout=__u.layout;document.body.dataset.font=__u.font||'padrao';}catch(e){}</script>
+<div class="app">
+<div class="frame">
+    <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+    <div class="term-bar">
+        <div class="tabs"><span class="tab" id="tabDate">--</span><span class="tab" id="tabTime">--:--</span></div>
+        <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+
+    <header>
+        <div class="banner">
+            <div class="kicker">Ordem Paranormal 2</div>
+            <h1>Ordo Realitas</h1>
+            <div class="sub">Correntes do Sol</div>
+        </div>
+        <nav class="site-nav">
+            <button onclick="switchView('home')" class="active" id="nav-home">Início</button>
+            <button onclick="switchView('list')" id="nav-list">Fichas</button>
+            <button onclick="switchView('systems')" id="nav-systems">Nova ficha</button>
+            <button onclick="switchView('appearance')" id="nav-appearance">Aparência</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. INÍCIO: FICHA MAIS RECENTE -->
+        <div id="view-home" class="view active">
+            <div class="home-grid">
+                <section class="box home-last" id="homeLast"></section>
+
+                <section class="box home-welcome">
+                    <div class="kicker">Ordem paranormal 2</div>
+                    <h2>Correntes do sol</h2>
+                    <p>Oque farás agora minha pequena, tu tens apenas uma escolha</p>
+                </section>
+
+                <section class="box home-actions">
+                    <h3>Atalhos</h3>
+                    <div class="action-list">
+                        <button type="button" class="action-btn" onclick="switchView('systems')"><span class="ico">✚</span><span><b>Nova ficha</b><small>Criar um agente em 3 passos</small></span></button>
+                        <button type="button" class="action-btn" onclick="switchView('list')"><span class="ico">☰</span><span><b>Minhas fichas</b><small>Abrir, duplicar ou exportar</small></span></button>
+                        <button type="button" class="action-btn" onclick="document.getElementById('importFile').click()"><span class="ico">⇪</span><span><b>Importar ficha</b><small>Puxar um arquivo .json</small></span></button>
+                        <button type="button" class="action-btn" onclick="switchView('appearance')"><span class="ico">✦</span><span><b>Aparência</b><small>6 temas e 3 layouts</small></span></button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 2. NOVA FICHA (ESCOLHA DE SISTEMAS) -->
+        <div id="view-systems" class="view">
+            <h2 class="page-title">Nova ficha</h2>
+            <p class="page-sub">Escolha o conjunto de regras que estruturará o personagem.</p>
+            <div class="grid-cards">
+                <div class="card-system" onclick="initSheet('Sistema Híbrido')">
+                    <h3>Sistema Híbrido</h3>
+                    <p>Focado em atributos simplificados (Físico, Mente, Emoção) com progressão dinâmica de dados (1d4 a 1d12).</p>
+                </div>
+            </div>
+            <div class="row-end" style="justify-content:flex-start;">
+                <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">⇪ Importar uma ficha existente</button>
+            </div>
+        </div>
+
+        <!-- 3. LISTA DE FICHAS -->
+        <div id="view-list" class="view">
+            <h2 class="page-title">Fichas</h2>
+            <p class="page-sub">Toque numa ficha para abrir. A mais recente aparece primeiro.</p>
+            <div class="toolbar">
+                <input type="text" id="listSearch" placeholder="Buscar por nome, perfil ou vocação..." oninput="renderSavedCharacters()">
+                <button type="button" class="btn-primary" onclick="switchView('systems')">✚ Nova</button>
+                <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">⇪ Importar</button>
+                <button type="button" class="btn-secondary" onclick="exportAllCharacters()">⇩ Exportar tudo</button>
+            </div>
+            <div id="savedListContainer" class="saved-list"></div>
+        </div>
+
+        <!-- 4. APARÊNCIA: TEMAS E LAYOUTS -->
+        <div id="view-appearance" class="view">
+            <h2 class="page-title">Aparência</h2>
+            <p class="page-sub">Combine um tema de cores com um dos layouts. A escolha fica salva neste aparelho.</p>
+            <h3 style="color:var(--primary); margin-bottom:.7rem;">Temas</h3>
+            <div class="theme-grid" id="themeGrid"></div>
+            <h3 style="color:var(--primary); margin-bottom:.7rem;">Layouts</h3>
+            <div class="layout-grid" id="layoutGrid"></div>
+            <h3 style="color:var(--primary); margin-bottom:.3rem;">Fonte dos títulos</h3>
+            <p class="page-sub" style="margin-bottom:.8rem;">Versões gratuitas que se aproximam das fontes de referência.</p>
+            <div class="font-grid" id="fontGrid"></div>
+        </div>
+
+        <!-- 3. FICHA DE PERSONAGEM (PÁGINA 1/3) -->
+        <div id="view-sheet-1" class="view">
+            <div class="sheet-container chain-border">
+                <h2 style="margin-bottom: 1rem; color: var(--primary);">Ficha de Agente (Parte 1/3)</h2>
+                
+                <form id="characterForm1" onsubmit="goToSheetPart2(event)">
+                    <input type="hidden" id="charId">
+                    <input type="hidden" id="charSystem">
+                    <input type="hidden" id="charImageBase64">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome do Agente</label>
+                            <input type="text" id="charName" required placeholder="Ex: Arthur Cervero">
+                        </div>
+                        <div class="form-group">
+                            <label>Vocação</label>
+                            <input type="text" id="charVocation" placeholder="Ex: Investigador / Médico / Militar">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Escolher Perfil</label>
+                            <select id="charProfile" onchange="updateProfileDescription()" required>
+                                <option value="" disabled selected>Selecione um perfil...</option>
+                                <option value="Vigilante">Vigilante</option>
+                                <option value="Analista">Analista</option>
+                                <option value="Executor">Executor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nível / NEX</label>
+                            <input type="number" id="charNex" min="1" max="10" value="1">
+                        </div>
+                    </div>
+
+                    <div id="profileDescBox" class="profile-desc-box" style="display: none;">
+                        <strong>Filosofia do Perfil:</strong> <span id="profileDescText"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aparência do Personagem</label>
+                        <input type="hidden" id="charImageAspect" value="1:1">
+                        <div class="avatar-uploader">
+                            <div>
+                                <div class="avatar-frame empty" id="charAvatarFrame" data-aspect="1:1">
+                                    <img id="charAvatarPreview" alt="Prévia" onclick="openFullscreenImage('form')">
+                                    <span class="ph">Sem imagem</span>
+                                </div>
+                            </div>
+                            <div style="flex:1; min-width:200px;">
+                                <p class="hint" style="text-align:left; margin-bottom:.5rem;">Escolha uma imagem, ajuste o zoom e o corte e, se quiser, veja em tela cheia.</p>
+                                <div class="avatar-actions" style="margin-top:0;">
+                                    <label class="btn-secondary">Escolher imagem<input type="file" id="charImageInput" accept="image/*" hidden onchange="openImageEditorFromFile(event,'form')"></label>
+                                    <button type="button" class="btn-secondary" onclick="openImageEditor('form')">Zoom e corte</button>
+                                    <button type="button" class="btn-secondary" onclick="openFullscreenImage('form')">Tela cheia</button>
+                                    <button type="button" class="btn-secondary danger" onclick="removeFormImage()">Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="imageResizeWrapper" hidden><input type="range" id="imageZoomRange"><img id="imageCropPreviewImg" alt=""></div>
+                    </div>
+
+                    
+<label style="margin-top: 1rem;">Atributos do Sistema Híbrido</label>
+                    <div class="attributes-grid" id="attributesContainer" onchange="updateDefaultResources()"></div>
+
+                    <div class="form-row" style="margin-top: 1rem; background: var(--bg-color); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Dado de Vida (PV Base)</label>
+                            <select id="charPvDie" onchange="updateDefaultResources()">
+                                <option value="1d4">1d4 (6 PV)</option>
+                                <option value="1d6" selected>1d6 (12 PV)</option>
+                                <option value="1d8">1d8 (18 PV)</option>
+                                <option value="1d10">1d10 (24 PV)</option>
+                                <option value="1d12">1d12 (30 PV)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Dado de Determinação (PD Base - Mente)</label>
+                            <select id="charPdDie" onchange="updateDefaultResources()">
+                                <option value="1d4">1d4 (4 PD)</option>
+                                <option value="1d6" selected>1d6 (8 PD)</option>
+                                <option value="1d8">1d8 (12 PD)</option>
+                                <option value="1d10">1d10 (16 PD)</option>
+                                <option value="1d12">1d12 (20 PD)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                        <button type="submit" class="btn-primary">Avançar para Parte 2</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 4. FICHA DE PERSONAGEM (PÁGINA 2/3 - Perícias, Habilidades, Rituais) -->
+        <div id="view-sheet-2" class="view">
+            <div class="sheet-container chain-border">
+                <h2 style="margin-bottom: 0.5rem; color: var(--primary);">Ficha de Agente (Parte 2/3)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Defina as perícias, configure habilidades e adicione rituais com seus respectivos detalhes.</p>
+
+                <div class="sub-list-section">
+                    <label>Perícias (Dado de Treino + Dado de Atributo)</label>
+                    <div id="fixedSkillsContainer" class="skills-grid"></div>
+                </div>
+
+                <!-- Habilidades -->
+                <div class="sub-list-section">
+                    <label id="abilityFormTitle">Adicionar Habilidade</label>
+                    <input type="hidden" id="editAbilityIndex" value="-1">
+                    <div class="sub-item-row">
+                        <input type="text" id="newAbilityName" placeholder="Nome da Habilidade...">
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <textarea id="newAbilityDesc" placeholder="Descrição da habilidade (obrigatória)..." rows="2"></textarea>
+                    </div>
+                    <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                        <button type="button" class="btn-primary" onclick="saveAbility()">Salvar Habilidade</button>
+                        <button type="button" class="btn-secondary" id="cancelAbilityEdit" style="display:none;" onclick="resetAbilityForm()">Cancelar Edição</button>
+                    </div>
+                    <ul id="abilitiesList" class="dynamic-list"></ul>
+                </div>
+
+                <!-- Rituais -->
+                <div class="sub-list-section">
+                    <label id="ritualFormTitle">Adicionar Ritual</label>
+                    <input type="hidden" id="editRitualIndex" value="-1">
+                    <input type="hidden" id="newRitualImageBase64">
+                    <div class="form-row" style="margin-top: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0.5rem;">
+                            <input type="text" id="newRitualName" placeholder="Nome do Ritual...">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.5rem;">
+                            <select id="newRitualElement">
+                                <option value="" disabled selected>Elemento...</option>
+                                <option value="Conhecimento">Conhecimento</option>
+                                <option value="Sangue">Sangue</option>
+                                <option value="Energia">Energia</option>
+                                <option value="Morte">Morte</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" style="margin-bottom: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="newRitualCircle" placeholder="Círculo (Ex: 1º Círculo)">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="newRitualRange" placeholder="Alcance (Ex: Curto)">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <textarea id="newRitualDesc" placeholder="Descrição do ritual (obrigatória)..." rows="2"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <label style="font-size: 0.75rem;">Imagem / Ícone do Ritual</label>
+                        <input type="file" accept="image/*" onchange="handleRitualImageUpload(event)">
+                        <img id="newRitualImagePreview" class="image-preview" alt="Prévia">
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="button" class="btn-primary" onclick="saveRitual()">Salvar Ritual</button>
+                        <button type="button" class="btn-secondary" id="cancelRitualEdit" style="display:none;" onclick="resetRitualForm()">Cancelar Edição</button>
+                    </div>
+                    <ul id="ritualsList" class="dynamic-list"></ul>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+                    <button type="button" class="btn-secondary" onclick="switchView('sheet-1')">Voltar</button>
+                    <button type="button" class="btn-primary" onclick="goToSheetPart3()">Avançar para Parte 3</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. FICHA DE PERSONAGEM (PÁGINA 3/3 - História, Descrição, Relações, Inventário) -->
+        <div id="view-sheet-3" class="view">
+            <div class="sheet-container chain-border">
+                <h2 style="margin-bottom: 0.5rem; color: var(--primary);">Ficha de Agente (Parte 3/3)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Insira a história, a descrição, adicione relações e organize o inventário do agente.</p>
+
+                <div class="form-group">
+                    <label>História do Personagem</label>
+                    <textarea id="charHistory" placeholder="Conte o passado, origens e eventos marcantes do agente..." rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição do Personagem</label>
+                    <textarea id="charDescription" placeholder="Detalhes físicos, vestimentas, traços de personalidade..." rows="3"></textarea>
+                </div>
+
+                <div class="sub-list-section">
+                    <label id="relationFormTitle">Adicionar Relação</label>
+                    <input type="hidden" id="editRelationIndex" value="-1">
+                    <div class="form-group" style="margin-bottom: 0.5rem; margin-top: 0.5rem;">
+                        <input type="text" id="newRelationName" placeholder="Nome da Relação / Pessoa...">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <textarea id="newRelationDesc" placeholder="Descrição da relação..." rows="2"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="button" class="btn-primary" onclick="saveRelation()">Salvar Relação</button>
+                        <button type="button" class="btn-secondary" id="cancelRelationEdit" style="display:none;" onclick="resetRelationForm()">Cancelar Edição</button>
+                    </div>
+                    <ul id="relationsList" class="dynamic-list"></ul>
+                </div>
+
+                <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--primary); font-size: 1.1rem;">Inventário</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="sub-list-section" style="margin-bottom:0;">
+                        <label style="color:var(--primary);">Armas</label>
+                        <input type="text" id="invWeaponName" placeholder="Nome da arma..." style="margin-top:0.4rem; margin-bottom:0.4rem;">
+                        <textarea id="invWeaponDesc" placeholder="Descrição/Dano (obrigatório)..." rows="2" style="margin-bottom:0.4rem;"></textarea>
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="addToInventory('weapons')">Adicionar Arma</button>
+                        <ul id="weaponsList" class="dynamic-list"></ul>
+                    </div>
+
+                    <div class="sub-list-section" style="margin-bottom:0;">
+                        <label style="color:var(--primary);">Itens</label>
+                        <input type="text" id="invItemName" placeholder="Nome do item..." style="margin-top:0.4rem; margin-bottom:0.4rem;">
+                        <textarea id="invItemDesc" placeholder="Descrição do item (obrigatório)..." rows="2" style="margin-bottom:0.4rem;"></textarea>
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="addToInventory('items')">Adicionar Item</button>
+                        <ul id="itemsList" class="dynamic-list"></ul>
+                    </div>
+
+                    <div class="sub-list-section" style="margin-bottom:0;">
+                        <label style="color:var(--primary);">Proteção</label>
+                        <input type="text" id="invProtName" placeholder="Nome da proteção..." style="margin-top:0.4rem; margin-bottom:0.4rem;">
+                        <textarea id="invProtDesc" placeholder="Descrição/Defesa (obrigatório)..." rows="2" style="margin-bottom:0.4rem;"></textarea>
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="addToInventory('protections')">Adicionar Proteção</button>
+                        <ul id="protectionsList" class="dynamic-list"></ul>
+                    </div>
+
+                    <div class="sub-list-section" style="margin-bottom:0;">
+                        <label style="color:var(--primary);">Outros</label>
+                        <input type="text" id="invOtherName" placeholder="Nome do objeto..." style="margin-top:0.4rem; margin-bottom:0.4rem;">
+                        <textarea id="invOtherDesc" placeholder="Descrição (obrigatório)..." rows="2" style="margin-bottom:0.4rem;"></textarea>
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="addToInventory('others')">Adicionar Outro</button>
+                        <ul id="othersList" class="dynamic-list"></ul>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+                    <button type="button" class="btn-secondary" onclick="switchView('sheet-2')">Voltar</button>
+                    <button type="button" class="btn-primary" onclick="finishCharacterCreation()">Concluir e Ver Ficha</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. PÁGINA DE VISUALIZAÇÃO DA FICHA PRONTA -->
+        <div id="view-sheet-view" class="view">
+            <div class="sheet-container chain-border">
+                <div class="char-head">
+                    <div class="avatar-col">
+                        <div class="avatar-frame empty" id="viewAvatarFrame" data-aspect="1:1">
+                            <img id="viewCharImageFinal" alt="Aparência" onclick="openFullscreenImage('view')">
+                            <span class="ph">Sem imagem</span>
+                        </div>
+                        <div class="avatar-actions">
+                            <button type="button" class="btn-secondary" onclick="openImageEditor('view')">Zoom e corte</button>
+                            <button type="button" class="btn-secondary" onclick="openFullscreenImage('view')">Tela cheia</button>
+                            <label class="btn-secondary">Trocar<input type="file" id="viewImageInput" accept="image/*" hidden onchange="openImageEditorFromFile(event,'view')"></label>
+                        </div>
+                    </div>
+                    <div class="who">
+                        <h2 id="viewCharName">Nome do Agente</h2>
+                        <p class="meta" id="viewCharMeta">Sistema | Vocação | Perfil</p>
+                        <div class="chips" id="viewAttributesList"></div>
+                        <div class="avatar-actions" style="margin-top:1rem;">
+                            <button type="button" class="btn-secondary" onclick="switchView('list')">☰ Fichas</button>
+                            <button type="button" class="btn-secondary" onclick="editCharacter(tempCharacter.id)">✎ Editar ficha</button>
+                            <button type="button" class="btn-secondary" onclick="exportCurrentCharacter()">⇩ Exportar</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+<!-- Painel de PV e PD -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="resource-tracker-card">
+                        <label style="color: var(--primary); font-weight: bold;">Pontos de Vida (PV)</label>
+                        <div style="font-size: 1.5rem; font-weight: bold; margin: 0.3rem 0; color: #fff;" id="viewPvDisplay">0 / 0</div>
+                        <div class="resource-controls">
+                            <button onclick="adjustResource('pv', -5)">-5</button>
+                            <button onclick="adjustResource('pv', -1)">-1</button>
+                            <button onclick="adjustResource('pv', 1)">+1</button>
+                            <button onclick="adjustResource('pv', 5)">+5</button>
+                        </div>
+                    </div>
+
+                    <div class="resource-tracker-card">
+                        <label style="color: var(--primary); font-weight: bold;">Pontos de Determinação (PD)</label>
+                        <div style="font-size: 1.5rem; font-weight: bold; margin: 0.3rem 0; color: #fff;" id="viewPdDisplay">0 / 0</div>
+                        <div class="resource-controls">
+                            <button onclick="adjustResource('pd', -5)">-5</button>
+                            <button onclick="adjustResource('pd', -1)">-1</button>
+                            <button onclick="adjustResource('pd', 1)">+1</button>
+                            <button onclick="adjustResource('pd', 5)">+5</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de XP, Nível Editável e Painel de Level Up -->
+                <div class="xp-bar-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <strong style="color: var(--primary); font-size: 1.1rem;">Nível:</strong>
+                            <input type="number" id="viewLevelInput" min="1" max="10" style="width: 70px; padding: 0.2rem 0.5rem; font-size: 0.9rem;" onchange="updateCharacterLevel(this.value)">
+                        </div>
+                        <span id="viewCharXpText" style="color: var(--text-muted); font-size: 0.9rem;">XP: 0 / 10</span>
+                    </div>
+                    <div class="xp-progress-bar">
+                        <div id="xpProgressFill" class="xp-progress-fill"></div>
+                    </div>
+                    
+                    <div id="levelUpPanel" style="display: none; background: var(--surface-card); border: 1px solid var(--primary); padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+                        <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem;">🎉 Subiu de Nível! Distribua seus 6 pontos:</strong>
+                        <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                            <span>Pontos disponíveis: <strong id="availablePointsDisplay" style="color: #fff;">6</strong></span>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <button type="button" class="btn-secondary" style="padding: 0.3rem 0.6rem;" onclick="allocateLevelPoint('pv')">+ PV Máximo</button>
+                                <button type="button" class="btn-secondary" style="padding: 0.3rem 0.6rem;" onclick="allocateLevelPoint('pd')">+ PD Máximo</button>
+                                <button type="button" class="btn-primary" style="padding: 0.3rem 0.8rem;" onclick="confirmLevelUpPoints()">Concluir</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Painel de Aumento de Atributo (Níveis 3, 6, 9) -->
+                    <div id="attributeUpgradePanel" style="display: none; background: var(--surface-card); border: 1px solid var(--primary); padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+                        <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem;">⭐ Evolução de Patamar! Escolha 1 Atributo para aumentar em um passo:</strong>
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <select id="upgradeAttrSelect" class="skill-select">
+                                <option value="Físico">Físico</option>
+                                <option value="Mente">Mente</option>
+                                <option value="Emoção">Emoção</option>
+                            </select>
+                            <button type="button" class="btn-primary" style="padding: 0.3rem 0.8rem;" onclick="confirmAttributeUpgrade()">Aumentar Atributo</button>
+                        </div>
+                    </div>
+
+                    <div class="xp-controls" style="margin-top: 0.75rem;">
+                        <label style="margin: 0; font-size: 0.75rem;">Adicionar XP:</label>
+                        <button type="button" class="btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;" onclick="addXp(1)">+1</button>
+                        <button type="button" class="btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;" onclick="addXp(5)">+5</button>
+                        <button type="button" class="btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.85rem;" onclick="addXp(10)">+10</button>
+                        <button type="button" class="btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.85rem; color:#ef4444; border-color:#7f1d1d;" onclick="resetXp()">Resetar XP</button>
+                    </div>
+                </div>
+
+                <!-- Caixa de Afinidade de Elemento (Nível 5+) -->
+                <div id="affinityCardContainer" class="affinity-section">
+                    <label style="font-weight: bold; font-size: 1rem; text-transform: uppercase;">Afinidade com o Outro Lado (Nível 5+)</label>
+                    <select id="affinitySelectInput" class="affinity-select" onchange="updateCharacterAffinity(this.value)">
+                        <option value="">Selecione um Elemento...</option>
+                        <option value="Conhecimento">Conhecimento</option>
+                        <option value="Sangue">Sangue</option>
+                        <option value="Energia">Energia</option>
+                        <option value="Morte">Morte</option>
+                    </select>
+                </div>
+
+                <!-- História e Anotações -->
+                <div class="form-row">
+                    <div class="sheet-view-section">
+                        <h3>História</h3>
+                        <textarea id="viewCharHistory" rows="5" oninput="updateCharTextField('history', this.value)" placeholder="História do personagem..." style="font-size: 0.9rem; line-height: 1.4;"></textarea>
+                    </div>
+                    <div class="sheet-view-section">
+                        <h3>Anotações</h3>
+                        <textarea id="viewCharNotes" rows="5" oninput="updateCharTextField('notes', this.value)" placeholder="Anotações livres da campanha..." style="font-size: 0.9rem; line-height: 1.4;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Descrição do Personagem -->
+                <div class="sheet-view-section">
+                    <h3>Descrição do Personagem</h3>
+                    <textarea id="viewCharDescription" rows="3" oninput="updateCharTextField('description', this.value)" placeholder="Descrição física e psicológica..." style="font-size: 0.9rem; line-height: 1.4;"></textarea>
+                </div>
+
+                <!-- Seção de Relações na Ficha Final -->
+                <div class="sheet-view-section">
+                    <h3>Relações</h3>
+                    <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <input type="hidden" id="finalEditRelationIndex" value="-1">
+                        <input type="text" id="finalNewRelationName" placeholder="Nome da Relação..." style="margin-bottom: 0.4rem; font-size: 0.85rem; padding: 0.4rem;">
+                        <textarea id="finalNewRelationDesc" placeholder="Descrição..." rows="2" style="margin-bottom: 0.4rem; font-size: 0.85rem; padding: 0.4rem;"></textarea>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="button" class="btn-primary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="saveFinalRelation()">Salvar Relação</button>
+                            <button type="button" class="btn-secondary" id="finalCancelRelationEdit" style="display:none; padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="resetFinalRelationForm()">Cancelar</button>
+                        </div>
+                    </div>
+                    <ul id="viewRelationsList" class="dynamic-list" style="margin-top:0;"></ul>
+                </div>
+
+                <!-- Perícias Editáveis (Com Aviso de Níveis 3, 5 e 7 para aumentar 6 perícias) -->
+                <div class="sheet-view-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <h3 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Perícias (Editáveis - 1d4 a 1d12)</h3>
+                        <!-- Caixa de aviso de perícias nos níveis 3, 5 e 7 -->
+                        <div id="newSkillNoticeBox" style="display: none; background: var(--primary-dim); border: 1px solid var(--primary); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.78rem; color: var(--primary); align-items: center; gap: 0.5rem;">
+                            <span id="newSkillNoticeText">⭐ Você agora pode escolher 6 perícias para aumentar 1+ passo!</span>
+                            <button type="button" onclick="dismissNewSkillNotice()" style="background: transparent; border: none; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 0.85rem;" title="Fechar aviso">✕</button>
+                        </div>
+                    </div>
+                    <div id="viewSkillsListEditable" class="skills-grid" style="margin-top: 0.5rem;"></div>
+                </div>
+
+                <!-- Habilidades e Rituais Gerenciáveis na Ficha Final -->
+                <div class="form-row">
+                    <div class="sheet-view-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.75rem;">
+                            <h3 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Habilidades</h3>
+                            <div id="newAbilityNoticeBox" style="display: none; background: var(--primary-dim); border: 1px solid var(--primary); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.78rem; color: var(--primary); align-items: center; gap: 0.5rem;">
+                                <span id="newAbilityNoticeText">⭐ O agente pode adicionar uma nova habilidade!</span>
+                                <button type="button" onclick="dismissNewAbilityNotice()" style="background: transparent; border: none; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 0.85rem;" title="Fechar aviso">✕</button>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem;">
+                            <input type="hidden" id="finalEditAbilityIndex" value="-1">
+                            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.4rem;">
+                                <input type="text" id="finalNewAbilityName" placeholder="Nome da Habilidade..." style="font-size: 0.85rem; padding: 0.4rem; flex: 1;">
+                                <select id="finalNewAbilityElement" style="font-size: 0.85rem; padding: 0.4rem; width: 140px;">
+                                    <option value="" disabled selected>Elemento (Opcional)</option>
+                                    <option value="Conhecimento">Conhecimento</option>
+                                    <option value="Sangue">Sangue</option>
+                                    <option value="Energia">Energia</option>
+                                    <option value="Morte">Morte</option>
+                                </select>
+                            </div>
+                            <textarea id="finalNewAbilityDesc" placeholder="Descrição..." rows="2" style="margin-bottom: 0.4rem; font-size: 0.85rem; padding: 0.4rem;"></textarea>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button type="button" class="btn-primary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="saveFinalAbility()">Salvar Habilidade</button>
+                                <button type="button" class="btn-secondary" id="finalCancelAbilityEdit" style="display:none; padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="resetFinalAbilityForm()">Cancelar</button>
+                            </div>
+                        </div>
+                        <ul id="viewAbilitiesList" class="dynamic-list" style="margin-top:0;"></ul>
+                    </div>
+
+                    <div class="sheet-view-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.75rem;">
+                            <h3 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Rituais</h3>
+                            <div id="newRitualNoticeBox" style="display: none; background: var(--primary-dim); border: 1px solid var(--primary); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.78rem; color: var(--primary); align-items: center; gap: 0.5rem;">
+                                <span id="newRitualNoticeText">⭐ Novo ritual disponível!</span>
+                                <button type="button" onclick="dismissNewRitualNotice()" style="background: transparent; border: none; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 0.85rem;" title="Fechar aviso">✕</button>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem;">
+                            <input type="hidden" id="finalEditRitualIndex" value="-1">
+                            <input type="hidden" id="finalNewRitualImageBase64">
+                            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.4rem;">
+                                <input type="text" id="finalNewRitualName" placeholder="Nome..." style="font-size: 0.85rem; padding: 0.4rem;">
+                                <select id="finalNewRitualElement" style="font-size: 0.85rem; padding: 0.4rem; width: 120px;">
+                                    <option value="" disabled selected>Elemento</option>
+                                    <option value="Conhecimento">Conhecimento</option>
+                                    <option value="Sangue">Sangue</option>
+                                    <option value="Energia">Energia</option>
+                                    <option value="Morte">Morte</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.4rem;">
+                                <input type="text" id="finalNewRitualCircle" placeholder="Círculo" style="font-size: 0.85rem; padding: 0.4rem;">
+                                <input type="text" id="finalNewRitualRange" placeholder="Alcance" style="font-size: 0.85rem; padding: 0.4rem;">
+                            </div>
+                            <textarea id="finalNewRitualDesc" placeholder="Descrição..." rows="2" style="margin-bottom: 0.4rem; font-size: 0.85rem; padding: 0.4rem;"></textarea>
+                            <div style="margin-bottom: 0.4rem;">
+                                <label style="font-size: 0.7rem;">Imagem / Ícone</label>
+                                <input type="file" accept="image/*" onchange="handleFinalRitualImageUpload(event)" style="font-size: 0.75rem; padding: 0.2rem;">
+                                <img id="finalNewRitualImagePreview" class="image-preview" alt="Prévia">
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button type="button" class="btn-primary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="saveFinalRitual()">Salvar Ritual</button>
+                                <button type="button" class="btn-secondary" id="finalCancelRitualEdit" style="display:none; padding: 0.3rem 0.8rem; font-size: 0.85rem;" onclick="resetFinalRitualForm()">Cancelar</button>
+                            </div>
+                        </div>
+                        <ul id="viewRitualsList" class="dynamic-list" style="margin-top:0;"></ul>
+                    </div>
+                </div>
+
+                <!-- Inventário Completo Gerenciavel -->
+                <div class="sheet-view-section">
+                    <h3>Inventário Gerenciavel</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                        <div class="sub-list-section" style="margin-bottom:0;">
+                            <label style="color:var(--primary);">Armas</label>
+                            <input type="text" id="finalInvWeaponName" placeholder="Nome..." style="margin-top:0.3rem; margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;">
+                            <textarea id="finalInvWeaponDesc" placeholder="Descrição..." rows="2" style="margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;"></textarea>
+                            <button type="button" class="btn-secondary" style="width:100%; font-size:0.85rem; padding:0.4rem;" onclick="addInventoryFinal('weapons')">+ Adicionar Arma</button>
+                            <ul id="finalWeaponsList" class="dynamic-list" style="margin-top:0.5rem;"></ul>
+                        </div>
+                        <div class="sub-list-section" style="margin-bottom:0;">
+                            <label style="color:var(--primary);">Itens</label>
+                            <input type="text" id="finalInvItemName" placeholder="Nome..." style="margin-top:0.3rem; margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;">
+                            <textarea id="finalInvItemDesc" placeholder="Descrição..." rows="2" style="margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;"></textarea>
+                            <button type="button" class="btn-secondary" style="width:100%; font-size:0.85rem; padding:0.4rem;" onclick="addInventoryFinal('items')">+ Adicionar Item</button>
+                            <ul id="finalItemsList" class="dynamic-list" style="margin-top:0.5rem;"></ul>
+                        </div>
+                        <div class="sub-list-section" style="margin-bottom:0;">
+                            <label style="color:var(--primary);">Proteção</label>
+                            <input type="text" id="finalInvProtName" placeholder="Nome..." style="margin-top:0.3rem; margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;">
+                            <textarea id="finalInvProtDesc" placeholder="Descrição..." rows="2" style="margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;"></textarea>
+                            <button type="button" class="btn-secondary" style="width:100%; font-size:0.85rem; padding:0.4rem;" onclick="addInventoryFinal('protections')">+ Adicionar Proteção</button>
+                            <ul id="finalProtectionsList" class="dynamic-list" style="margin-top:0.5rem;"></ul>
+                        </div>
+                        <div class="sub-list-section" style="margin-bottom:0;">
+                            <label style="color:var(--primary);">Outros</label>
+                            <input type="text" id="finalInvOtherName" placeholder="Nome..." style="margin-top:0.3rem; margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;">
+                            <textarea id="finalInvOtherDesc" placeholder="Descrição..." rows="2" style="margin-bottom:0.3rem; font-size:0.85rem; padding:0.4rem;"></textarea>
+                            <button type="button" class="btn-secondary" style="width:100%; font-size:0.85rem; padding:0.4rem;" onclick="addInventoryFinal('others')">+ Adicionar Outro</button>
+                            <ul id="finalOthersList" class="dynamic-list" style="margin-top:0.5rem;"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </main>
+    <div class="footer-note">ORDO REALITAS ✦ CORRENTES DO SOL</div>
+</div>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden onchange="importCharacterFile(event)">
+
+<!-- Editor de imagem (zoom e corte) -->
+<div id="imgEditor" class="modal" hidden>
+    <div class="modal-card">
+        <div class="modal-head"><strong>Editar imagem</strong><button type="button" class="x" onclick="closeImageEditor()" aria-label="Fechar">✕</button></div>
+        <div class="ie-aspects" id="ieAspects">
+            <button type="button" data-a="1:1" onclick="ieSetAspect('1:1')">Quadrado</button>
+            <button type="button" data-a="3:4" onclick="ieSetAspect('3:4')">Retrato</button>
+            <button type="button" data-a="4:3" onclick="ieSetAspect('4:3')">Paisagem</button>
+        </div>
+        <div class="ie-stage" id="ieStage"><img id="ieImg" alt="" draggable="false"></div>
+        <div class="ie-zoom"><span>−</span><input type="range" id="ieZoom" min="100" max="400" value="100" oninput="ieSetZoom(this.value/100, IE.W/2, IE.H/2)"><span>+</span></div>
+        <p class="hint">Arraste para mover. Use a roda do mouse, o controle acima ou pinça para o zoom.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="ieReset()">Recentralizar</button>
+            <button type="button" class="btn-secondary" onclick="closeImageEditor()">Cancelar</button>
+            <button type="button" class="btn-primary" onclick="applyImageEditor()">Aplicar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Tela cheia -->
+<div id="fsViewer" class="fs" hidden>
+    <button type="button" class="x" onclick="closeFullscreen()" aria-label="Fechar">✕</button>
+    <img id="fsImg" alt="Imagem em tela cheia">
+</div>
+
+<!-- Confirmação -->
+<div id="confirmModal" class="modal" hidden>
+    <div class="modal-card">
+        <p id="confirmText" style="margin-bottom:.4rem;"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="closeConfirm()">Cancelar</button>
+            <button type="button" class="btn-primary" id="confirmYes">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastBox" aria-live="polite"></div>
+
+
+
+    <script>
+        const pvValues = { '1d4': 6, '1d6': 12, '1d8': 18, '1d10': 24, '1d12': 30 };
+        const pdValues = { '1d4': 4, '1d6': 8, '1d8': 12, '1d10': 16, '1d12': 20 };
+        const diceOrder = ['1d4', '1d6', '1d8', '1d10', '1d12'];
+
+        const profileDescriptions = {
+            'Vigilante': 'Você está sempre atento aos arredores, aproveitando as brechas perfeitas para agir primeiro, Se adapta a imprevistos e não tem problemas em tomar decisões sob pressão.',
+            'Analista': 'Você observa, entende e se prepara, para só então agir. Pode demorar para tomar uma atitude, mas quando o faz, é com a maior precisão possível.',
+            'Executor': 'Você age primeiro e pensa depois. E, se não der certo da primeira vez, tenta de novo até conseguir, vencendo pela força de sua perseverança.'
+        };
+
+        const vigilanteAbility = {
+            name: 'PRONTIDÃO',
+            desc: 'Uma vez por rodada, quando você ou outro ser em alcance curto faz um teste, você pode gastar 2 PD para rolar novamente, ou para fazer o outro ser rolar novamente, um dos dados do teste cujo resultado não tenha sido 1.\nAlém disso, em combates, você pode fazer sua ação na fase dela ou em fases posteriores, e após qualquer ação daquela fase já ter sido rolada.',
+            fixed: true,
+            element: ''
+        };
+
+        const analistaAbility = {
+            name: 'ANÁLISE',
+            desc: 'Você pode gastar uma ação para receber 2 marcadores de análise.\nQuando faz um teste, pode gastar quantos marcadores quiser após rolar os dados. Para cada marcador gasto, pode mudar o resultado de um dado em +1 ou -1 (até o máximo do dado).\n• Você pode acumular no máximo 4 marcadores de análise e no fim da cena, perde quaisquer marcadores não usados.',
+            fixed: true,
+            element: ''
+        };
+
+        const executorAbility = {
+            name: 'ÍMPETO',
+            desc: 'Você possui uma barra de ímpeto, com cinco espaços. Sempre que faz um teste e falha, você preenche um espaço na barra de ímpeto. Como uma ação livre, você pode gastar espaços da barra de ímpeto para receber benefícios:\n• 1 espaço. Você recebe +A em um teste.\n• 3 espaços. Você aumenta um atributo em um passo até o fim da cena.\n• 3 espaços. Em cenas de conflito, você faz uma ação extra.',
+            fixed: true,
+            element: ''
+        };
+
+        const skillDefinitions = [
+            { name: 'Acrobacia', attr: 'Físico' },
+            { name: 'Animais', attr: 'Emoção' },
+            { name: 'Aptidão', attr: 'Mente' },
+            { name: 'Atletismo', attr: 'Físico' },
+            { name: 'Crime', attr: 'Físico' },
+            { name: 'Disciplina', attr: 'Emoção' },
+            { name: 'Enganação', attr: 'Emoção' },
+            { name: 'Furtividade', attr: 'Físico' },
+            { name: 'Inspecionar', attr: 'Mente' },
+            { name: 'Intimidar', attr: 'Emoção' },
+            { name: 'Intuição', attr: 'Emoção' },
+            { name: 'Luta', attr: 'Físico' },
+            { name: 'Medicina', attr: 'Mente' },
+            { name: 'Ocultismo', attr: 'Mente' },
+            { name: 'Ofício', attr: 'Mente', isCustom: true },
+            { name: 'Percepção', attr: 'Mente' },
+            { name: 'Persuasão', attr: 'Emoção' },
+            { name: 'Pontaria', attr: 'Físico' },
+            { name: 'Sobrevivência', attr: 'Mente' },
+            { name: 'Vigor', attr: 'Físico' }
+        ];
+
+        let tempCharacter = {
+            id: '',
+            name: '',
+            vocation: '',
+            profile: '',
+            nex: 1,
+            charSystem: '',
+            image: '',
+            attributes: { 'Físico': '1d6', 'Mente': '1d6', 'Emoção': '1d6' },
+            skillsData: {},
+            oficioCustom: '',
+            abilities: [],
+            rituals: [],
+            relations: [],
+            history: '',
+            notes: '',
+            description: '',
+            inventory: { weapons: [], items: [], protections: [], others: [] },
+            level: 1,
+            xp: 0,
+            pvMax: 12,
+            pvCurrent: 12,
+            pdMax: 8,
+            pdCurrent: 8,
+            pendingLevelPoints: 0,
+            affinity: '',
+            attributeUpgradeAvailable: false,
+            usedUpgradeLevels: [],
+            dismissedAbilityNoticeLevels: [],
+            dismissedRitualNoticeLevels: [],
+            dismissedSkillNoticeLevels: []
+        };
+
+        let rawImageObj = null;
+        let currentZoom = 100;
+
+
+        function initSheet(systemName) {
+            tempCharacter = {
+                id: '',
+                name: '',
+                vocation: '',
+                profile: '',
+                nex: 1,
+                charSystem: systemName,
+                image: '',
+                attributes: { 'Físico': '1d6', 'Mente': '1d6', 'Emoção': '1d6' },
+                skillsData: {},
+                oficioCustom: '',
+                abilities: [],
+                rituals: [],
+                relations: [],
+                history: '',
+                notes: '',
+                description: '',
+                inventory: { weapons: [], items: [], protections: [], others: [] },
+                level: 1,
+                xp: 0,
+                pvMax: 12,
+                pvCurrent: 12,
+                pdMax: 8,
+                pdCurrent: 8,
+                pendingLevelPoints: 0,
+                affinity: '',
+                attributeUpgradeAvailable: false,
+                usedUpgradeLevels: [],
+                dismissedAbilityNoticeLevels: [],
+                dismissedRitualNoticeLevels: [],
+                dismissedSkillNoticeLevels: []
+            };
+
+            skillDefinitions.forEach(s => {
+                tempCharacter.skillsData[s.name] = '1d4';
+            });
+
+            document.getElementById('charId').value = '';
+            document.getElementById('charName').value = '';
+            document.getElementById('charVocation').value = '';
+            document.getElementById('charProfile').value = '';
+            document.getElementById('charNex').value = '1';
+            document.getElementById('charImageBase64').value = '';
+            document.getElementById('charImageInput').value = '';
+            document.getElementById('charPvDie').value = '1d6';
+            document.getElementById('charPdDie').value = '1d6';
+            
+            document.getElementById('charImageAspect').value = '1:1';
+            delete sessionOriginal.form;
+            refreshFormAvatar();
+            document.getElementById('profileDescBox').style.display = 'none';
+
+            const attrContainer = document.getElementById('attributesContainer');
+            attrContainer.innerHTML = '';
+
+            ['Físico', 'Mente', 'Emoção'].forEach(attr => {
+                attrContainer.innerHTML += `
+                    <div class="attr-box">
+                        <h4>${attr}</h4>
+                        <select name="attr_${attr}">
+                            <option value="1d4">1d4</option>
+                            <option value="1d6" selected>1d6</option>
+                            <option value="1d8">1d8</option>
+                            <option value="1d10">1d10</option>
+                            <option value="1d12">1d12</option>
+                        </select>
+                    </div>
+                `;
+            });
+
+            switchView('sheet-1');
+        }
+
+        function updateDefaultResources() {
+            const pvDie = document.getElementById('charPvDie').value;
+            const pdDie = document.getElementById('charPdDie').value;
+            tempCharacter.pvMax = pvValues[pvDie] || 12;
+            tempCharacter.pvCurrent = tempCharacter.pvMax;
+            tempCharacter.pdMax = pdValues[pdDie] || 8;
+            tempCharacter.pdCurrent = tempCharacter.pdMax;
+        }
+
+        function updateProfileDescription() {
+            const profile = document.getElementById('charProfile').value;
+            const descBox = document.getElementById('profileDescBox');
+            const descText = document.getElementById('profileDescText');
+
+            if (profileDescriptions[profile]) {
+                descText.innerText = profileDescriptions[profile];
+                descBox.style.display = 'block';
+            } else {
+                descBox.style.display = 'none';
+            }
+        }
+
+
+
+
+        function handleRitualImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64 = e.target.result;
+                    document.getElementById('newRitualImageBase64').value = base64;
+                    const preview = document.getElementById('newRitualImagePreview');
+                    preview.src = base64;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleFinalRitualImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64 = e.target.result;
+                    document.getElementById('finalNewRitualImageBase64').value = base64;
+                    const preview = document.getElementById('finalNewRitualImagePreview');
+                    preview.src = base64;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function goToSheetPart2(event) {
+            event.preventDefault();
+
+            if (rawImageObj && !document.getElementById('charImageBase64').value) {
+                updateCropPreview();
+            }
+
+            tempCharacter.id = document.getElementById('charId').value || '_' + Math.random().toString(36).substr(2, 9);
+            tempCharacter.name = document.getElementById('charName').value;
+            tempCharacter.vocation = document.getElementById('charVocation').value;
+            tempCharacter.profile = document.getElementById('charProfile').value;
+            tempCharacter.nex = document.getElementById('charNex').value;
+            tempCharacter.charSystem = document.getElementById('charSystem').value;
+            tempCharacter.image = document.getElementById('charImageBase64').value;
+            tempCharacter.imageAspect = document.getElementById('charImageAspect').value || '1:1';
+
+            updateDefaultResources();
+
+            tempCharacter.attributes = {};
+            document.querySelectorAll('#attributesContainer .attr-box').forEach(box => {
+                const title = box.querySelector('h4').innerText;
+                const val = box.querySelector('select').value;
+                tempCharacter.attributes[title] = val;
+            });
+
+            tempCharacter.abilities = tempCharacter.abilities.filter(a => a.name !== 'PRONTIDÃO' && a.name !== 'ANÁLISE' && a.name !== 'ÍMPETO');
+
+            if (tempCharacter.profile === 'Vigilante') {
+                tempCharacter.abilities.unshift(vigilanteAbility);
+            } else if (tempCharacter.profile === 'Analista') {
+                tempCharacter.abilities.unshift(analistaAbility);
+            } else if (tempCharacter.profile === 'Executor') {
+                tempCharacter.abilities.unshift(executorAbility);
+            }
+
+            renderFixedSkills();
+            renderDynamicLists();
+            switchView('sheet-2');
+        }
+
+        function goToSheetPart3() {
+            document.getElementById('charHistory').value = tempCharacter.history || '';
+            document.getElementById('charDescription').value = tempCharacter.description || '';
+            renderRelationsList();
+            renderInventoryLists();
+            switchView('sheet-3');
+        }
+
+        function renderFixedSkills() {
+            const container = document.getElementById('fixedSkillsContainer');
+            container.innerHTML = '';
+
+            if (!tempCharacter.skillsData) tempCharacter.skillsData = {};
+
+            skillDefinitions.forEach(skill => {
+                const currentDie = tempCharacter.skillsData[skill.name] || '1d4';
+                const attrDie = tempCharacter.attributes[skill.attr] || '1d6';
+
+                let nameHTML = `<span class="skill-name">${skill.name}</span>`;
+                if (skill.isCustom) {
+                    const savedOficio = tempCharacter.oficioCustom || '';
+                    nameHTML += `<input type="text" class="oficio-input" placeholder="Qual ofício?" value="${savedOficio}" oninput="tempCharacter.oficioCustom = this.value">`;
+                }
+
+                container.innerHTML += `
+                    <div class="skill-row">
+                        <div class="skill-name-block">
+                            ${nameHTML}
+                        </div>
+                        <div class="skill-formula">
+                            <select class="skill-select" onchange="tempCharacter.skillsData['${skill.name}'] = this.value">
+                                <option value="1d4" ${currentDie === '1d4' ? 'selected' : ''}>1d4</option>
+                                <option value="1d6" ${currentDie === '1d6' ? 'selected' : ''}>1d6</option>
+                                <option value="1d8" ${currentDie === '1d8' ? 'selected' : ''}>1d8</option>
+                                <option value="1d10" ${currentDie === '1d10' ? 'selected' : ''}>1d10</option>
+                                <option value="1d12" ${currentDie === '1d12' ? 'selected' : ''}>1d12</option>
+                            </select>
+                            <span class="plus-symbol">+</span>
+                            <span class="attr-badge" title="Atributo: ${skill.attr}">${attrDie} (${skill.attr})</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveAbility() {
+            const index = parseInt(document.getElementById('editAbilityIndex').value);
+            const name = document.getElementById('newAbilityName').value.trim();
+            const desc = document.getElementById('newAbilityDesc').value.trim();
+
+            if (!name) return;
+            if (!desc) {
+                toast('Aviso: É obrigatório adicionar uma descrição para a habilidade.');
+                return;
+            }
+
+            if (index >= 0) {
+                tempCharacter.abilities[index].name = name;
+                tempCharacter.abilities[index].desc = desc;
+            } else {
+                tempCharacter.abilities.push({ name, desc, fixed: false, element: '' });
+            }
+
+            resetAbilityForm();
+            renderDynamicLists();
+        }
+
+        function editAbility(index) {
+            const item = tempCharacter.abilities[index];
+            const isFixed = (item.name === 'PRONTIDÃO' && tempCharacter.profile === 'Vigilante') ||
+                            (item.name === 'ANÁLISE' && tempCharacter.profile === 'Analista') || 
+                            (item.name === 'ÍMPETO' && tempCharacter.profile === 'Executor');
+            if (isFixed) {
+                toast('Habilidades fixas do perfil não podem ser editadas.');
+                return;
+            }
+
+            document.getElementById('editAbilityIndex').value = index;
+            document.getElementById('newAbilityName').value = item.name;
+            document.getElementById('newAbilityDesc').value = item.desc;
+            document.getElementById('abilityFormTitle').innerText = 'Editar Habilidade';
+            document.getElementById('cancelAbilityEdit').style.display = 'inline-block';
+        }
+
+        function resetAbilityForm() {
+            document.getElementById('editAbilityIndex').value = '-1';
+            document.getElementById('newAbilityName').value = '';
+            document.getElementById('newAbilityDesc').value = '';
+            document.getElementById('abilityFormTitle').innerText = 'Adicionar Habilidade';
+            document.getElementById('cancelAbilityEdit').style.display = 'none';
+        }
+
+        function saveRitual() {
+            const index = parseInt(document.getElementById('editRitualIndex').value);
+            const name = document.getElementById('newRitualName').value.trim();
+            const element = document.getElementById('newRitualElement').value;
+            const circle = document.getElementById('newRitualCircle').value.trim();
+            const range = document.getElementById('newRitualRange').value.trim();
+            const desc = document.getElementById('newRitualDesc').value.trim();
+            const image = document.getElementById('newRitualImageBase64').value;
+
+            if (!name) return;
+            if (!element) {
+                toast('Selecione o elemento do ritual.');
+                return;
+            }
+            if (!desc) {
+                toast('A descrição do ritual é obrigatória.');
+                return;
+            }
+
+            const ritualData = { name, element, circle, range, desc, image };
+
+            if (index >= 0) {
+                tempCharacter.rituals[index] = ritualData;
+            } else {
+                tempCharacter.rituals.push(ritualData);
+            }
+
+            resetRitualForm();
+            renderDynamicLists();
+        }
+
+        function editRitual(index) {
+            const item = tempCharacter.rituals[index];
+            const rObj = typeof item === 'object' ? item : { name: item, element: '', circle: '', range: '', desc: '', image: '' };
+
+            document.getElementById('editRitualIndex').value = index;
+            document.getElementById('newRitualName').value = rObj.name || '';
+            document.getElementById('newRitualElement').value = rObj.element || '';
+            document.getElementById('newRitualCircle').value = rObj.circle || '';
+            document.getElementById('newRitualRange').value = rObj.range || '';
+            document.getElementById('newRitualDesc').value = rObj.desc || '';
+            document.getElementById('newRitualImageBase64').value = rObj.image || '';
+
+            const preview = document.getElementById('newRitualImagePreview');
+            if (rObj.image) {
+                preview.src = rObj.image;
+                preview.style.display = 'block';
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+
+            document.getElementById('ritualFormTitle').innerText = 'Editar Ritual';
+            document.getElementById('cancelRitualEdit').style.display = 'inline-block';
+        }
+
+        function resetRitualForm() {
+            document.getElementById('editRitualIndex').value = '-1';
+            document.getElementById('newRitualName').value = '';
+            document.getElementById('newRitualElement').value = '';
+            document.getElementById('newRitualCircle').value = '';
+            document.getElementById('newRitualRange').value = '';
+            document.getElementById('newRitualDesc').value = '';
+            document.getElementById('newRitualImageBase64').value = '';
+            const preview = document.getElementById('newRitualImagePreview');
+            preview.src = '';
+            preview.style.display = 'none';
+            document.getElementById('ritualFormTitle').innerText = 'Adicionar Ritual';
+            document.getElementById('cancelRitualEdit').style.display = 'none';
+        }
+
+        function saveRelation() {
+            const index = parseInt(document.getElementById('editRelationIndex').value);
+            const name = document.getElementById('newRelationName').value.trim();
+            const desc = document.getElementById('newRelationDesc').value.trim();
+
+            if (!name) return;
+            if (!desc) {
+                toast('A descrição da relação é obrigatória.');
+                return;
+            }
+
+            if (index >= 0) {
+                tempCharacter.relations[index].name = name;
+                tempCharacter.relations[index].desc = desc;
+            } else {
+                tempCharacter.relations.push({
+                    name,
+                    desc,
+                    checkedCount: 0,
+                    customSub: 'Melhor amigo'
+                });
+            }
+
+            resetRelationForm();
+            renderRelationsList();
+        }
+
+        function editRelation(index) {
+            const item = tempCharacter.relations[index];
+            document.getElementById('editRelationIndex').value = index;
+            document.getElementById('newRelationName').value = item.name;
+            document.getElementById('newRelationDesc').value = item.desc;
+            document.getElementById('relationFormTitle').innerText = 'Editar Relação';
+            document.getElementById('cancelRelationEdit').style.display = 'inline-block';
+        }
+
+        function resetRelationForm() {
+            document.getElementById('editRelationIndex').value = '-1';
+            document.getElementById('newRelationName').value = '';
+            document.getElementById('newRelationDesc').value = '';
+            document.getElementById('relationFormTitle').innerText = 'Adicionar Relação';
+            document.getElementById('cancelRelationEdit').style.display = 'none';
+        }
+
+        function updateRelationCircles(index, count, isFinal = false) {
+            if(!tempCharacter.relations[index]) return;
+            tempCharacter.relations[index].checkedCount = count;
+            if(isFinal) {
+                saveCurrentCharacterToStorage();
+                renderCharacterView(tempCharacter);
+            } else {
+                renderRelationsList();
+            }
+        }
+
+        function updateRelationSub(index, value, isFinal = false) {
+            if(!tempCharacter.relations[index]) return;
+            tempCharacter.relations[index].customSub = value;
+            if(isFinal) {
+                saveCurrentCharacterToStorage();
+                renderCharacterView(tempCharacter);
+            }
+        }
+
+        function removeRelation(index, isFinal = false) {
+            tempCharacter.relations.splice(index, 1);
+            if(isFinal) {
+                saveCurrentCharacterToStorage();
+                renderCharacterView(tempCharacter);
+            } else {
+                renderRelationsList();
+            }
+        }
+
+        function renderRelationsList() {
+            const ul = document.getElementById('relationsList');
+            if(!ul) return;
+            ul.innerHTML = '';
+            tempCharacter.relations.forEach((rel, index) => {
+                let subHtml = '';
+                if(rel.checkedCount === 1) {
+                    subHtml = `<span class="relation-subtitle">Conhecido</span>`;
+                } else if(rel.checkedCount === 2) {
+                    subHtml = `<span class="relation-subtitle">Amigo Próximo</span>`;
+                } else if(rel.checkedCount === 3) {
+                    subHtml = `
+                        <div style="margin-top: 0.4rem;">
+                            <label style="font-size: 0.75rem;">Vínculo Profundo:</label>
+                            <select class="skill-select" onchange="updateRelationSub(${index}, this.value)">
+                                <option value="Melhor amigo" ${rel.customSub==='Melhor amigo'?'selected':''}>Melhor amigo</option>
+                                <option value="Irmão(a) de consideração" ${rel.customSub==='Irmão(a) de consideração'?'selected':''}>Irmão(a) de consideração</option>
+                                <option value="Irmão(a)" ${rel.customSub==='Irmão(a)'?'selected':''}>Irmão(a)</option>
+                                <option value="Namorados" ${rel.customSub==='Namorados'?'selected':''}>Namorados</option>
+                            </select>
+                        </div>
+                    `;
+                }
+
+                ul.innerHTML += `
+                    <li style="flex-direction: column; align-items: stretch;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div class="relation-content">
+                                <strong>${rel.name}</strong>
+                                <p>${rel.desc}</p>
+                            </div>
+                            <div class="item-actions">
+                                <button type="button" class="btn-edit" onclick="editRelation(${index})" title="Editar">✏️</button>
+                                <button type="button" class="btn-delete" onclick="removeRelation(${index})" title="Excluir">✕</button>
+                            </div>
+                        </div>
+                        <div class="relation-circles">
+                            <div class="circle-checkbox ${rel.checkedCount >= 1 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 1)"></div>
+                            <div class="circle-checkbox ${rel.checkedCount >= 2 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 2)"></div>
+                            <div class="circle-checkbox ${rel.checkedCount >= 3 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 3)"></div>
+                        </div>
+                        ${subHtml}
+                    </li>
+                `;
+            });
+        }
+
+        function addToInventory(category) {
+            let nameInputId, descInputId;
+            if (category === 'weapons') { nameInputId = 'invWeaponName'; descInputId = 'invWeaponDesc'; }
+            if (category === 'items') { nameInputId = 'invItemName'; descInputId = 'invItemDesc'; }
+            if (category === 'protections') { nameInputId = 'invProtName'; descInputId = 'invProtDesc'; }
+            if (category === 'others') { nameInputId = 'invOtherName'; descInputId = 'invOtherDesc'; }
+
+            const nameInput = document.getElementById(nameInputId);
+            const descInput = document.getElementById(descInputId);
+            const name = nameInput.value.trim();
+            const desc = descInput.value.trim();
+
+            if (!name) return;
+            if (!desc) {
+                toast('Aviso: Cada item do inventário precisa obrigatoriamente de uma descrição.');
+                return;
+            }
+
+            if (!tempCharacter.inventory) {
+                tempCharacter.inventory = { weapons: [], items: [], protections: [], others: [] };
+            }
+
+            tempCharacter.inventory[category].push({ name, desc });
+            nameInput.value = '';
+            descInput.value = '';
+            renderInventoryLists();
+        }
+
+        function removeFromList(type, index) {
+            if (type === 'abilities') {
+                const item = tempCharacter.abilities[index];
+                if ((tempCharacter.profile === 'Vigilante' && item.name === 'PRONTIDÃO') ||
+                    (tempCharacter.profile === 'Analista' && item.name === 'ANÁLISE') || 
+                    (tempCharacter.profile === 'Executor' && item.name === 'ÍMPETO')) {
+                    toast(`A habilidade ${item.name} é fixa do perfil e não pode ser removida.`);
+                    return;
+                }
+                tempCharacter.abilities.splice(index, 1);
+            } else if (type === 'rituals') {
+                tempCharacter.rituals.splice(index, 1);
+            }
+            renderDynamicLists();
+        }
+
+        function removeFromInventory(category, index) {
+            if (tempCharacter.inventory && tempCharacter.inventory[category]) {
+                tempCharacter.inventory[category].splice(index, 1);
+                renderInventoryLists();
+            }
+        }
+
+        function renderDynamicLists() {
+            const abilitiesUl = document.getElementById('abilitiesList');
+            abilitiesUl.innerHTML = '';
+            tempCharacter.abilities.forEach((item, index) => {
+                const isFixed = (item.name === 'PRONTIDÃO' && tempCharacter.profile === 'Vigilante') ||
+                                (item.name === 'ANÁLISE' && tempCharacter.profile === 'Analista') || 
+                                (item.name === 'ÍMPETO' && tempCharacter.profile === 'Executor');
+                const elemDisplay = item.element ? ` [${item.element}]` : '';
+                abilitiesUl.innerHTML += `
+                    <li class="${isFixed ? 'fixed-ability' : ''}">
+                        <div class="ability-content">
+                            <strong>${item.name}${elemDisplay}</strong>
+                            <p>${item.desc || 'Sem descrição.'}</p>
+                        </div>
+                        <div class="item-actions">
+                            ${!isFixed ? `<button type="button" class="btn-edit" onclick="editAbility(${index})" title="Editar">✏️</button>` : ''}
+                            ${!isFixed ? `<button type="button" class="btn-delete" onclick="removeFromList('abilities', ${index})" title="Excluir">✕</button>` : '<span style="font-size:0.75rem; color:var(--text-muted);">(Fixo)</span>'}
+                        </div>
+                    </li>
+                `;
+            });
+
+            const ritualsUl = document.getElementById('ritualsList');
+            ritualsUl.innerHTML = '';
+            tempCharacter.rituals.forEach((item, index) => {
+                const rObj = typeof item === 'object' ? item : { name: item, element: '', circle: '', range: '', desc: 'Sem descrição.', image: '' };
+                ritualsUl.innerHTML += `
+                    <li style="align-items: center;">
+                        ${rObj.image ? `<img src="${rObj.image}" style="width:40px; height:40px; border-radius:4px; object-fit:cover;">` : ''}
+                        <div class="ritual-content" style="flex:1;">
+                            <strong>${rObj.name}</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted); display:block;">Elemento: ${rObj.element || 'N/A'} | ${rObj.circle || ''} | ${rObj.range || ''}</span>
+                            <p>${rObj.desc}</p>
+                        </div>
+                        <div class="item-actions">
+                            <button type="button" class="btn-edit" onclick="editRitual(${index})" title="Editar">✏️</button>
+                            <button type="button" class="btn-delete" onclick="removeFromList('rituals', ${index})" title="Excluir">✕</button>
+                        </div>
+                    </li>
+                `;
+            });
+        }
+
+        function renderInventoryLists() {
+            const categories = ['weapons', 'items', 'protections', 'others'];
+            categories.forEach(cat => {
+                const ul = document.getElementById(cat + 'List');
+                if (!ul) return;
+                ul.innerHTML = '';
+                
+                const listData = tempCharacter.inventory[cat] || [];
+                listData.forEach((item, index) => {
+                    ul.innerHTML += `
+                        <li>
+                            <div class="inv-item-content">
+                                <strong>${item.name}</strong>
+                                <p>${item.desc}</p>
+                            </div>
+                            <button type="button" class="btn-delete" onclick="removeFromInventory('${cat}', ${index})">✕</button>
+                        </li>
+                    `;
+                });
+            });
+        }
+
+
+        function saveFinalRelation() {
+            const index = parseInt(document.getElementById('finalEditRelationIndex').value);
+            const name = document.getElementById('finalNewRelationName').value.trim();
+            const desc = document.getElementById('finalNewRelationDesc').value.trim();
+
+            if (!name) return;
+            if (!desc) {
+                toast('A descrição é obrigatória.');
+                return;
+            }
+
+            if (index >= 0) {
+                tempCharacter.relations[index].name = name;
+                tempCharacter.relations[index].desc = desc;
+            } else {
+                tempCharacter.relations.push({ name, desc, checkedCount: 0, customSub: 'Melhor amigo' });
+            }
+
+            resetFinalRelationForm();
+            renderCharacterView(tempCharacter);
+            saveCurrentCharacterToStorage();
+        }
+
+        function editFinalRelation(index) {
+            const item = tempCharacter.relations[index];
+            document.getElementById('finalEditRelationIndex').value = index;
+            document.getElementById('finalNewRelationName').value = item.name;
+            document.getElementById('finalNewRelationDesc').value = item.desc;
+            document.getElementById('finalCancelRelationEdit').style.display = 'inline-block';
+        }
+
+        function resetFinalRelationForm() {
+            document.getElementById('finalEditRelationIndex').value = '-1';
+            document.getElementById('finalNewRelationName').value = '';
+            document.getElementById('finalNewRelationDesc').value = '';
+            document.getElementById('finalCancelRelationEdit').style.display = 'none';
+        }
+
+        function saveFinalAbility() {
+            const index = parseInt(document.getElementById('finalEditAbilityIndex').value);
+            const name = document.getElementById('finalNewAbilityName').value.trim();
+            const element = document.getElementById('finalNewAbilityElement').value;
+            const desc = document.getElementById('finalNewAbilityDesc').value.trim();
+
+            if (!name) return;
+            if (!desc) {
+                toast('Insira a descrição da habilidade.');
+                return;
+            }
+
+            if (tempCharacter.level === 10) {
+                if (!element) {
+                    toast('No nível 10, é obrigatório selecionar o elemento correspondente à habilidade!');
+                    return;
+                }
+                if (tempCharacter.affinity && element !== tempCharacter.affinity) {
+                    toast(`A habilidade deve ser obrigatoriamente do elemento selecionado do agente (${tempCharacter.affinity})!`);
+                    return;
+                }
+            }
+
+            if (index >= 0) {
+                tempCharacter.abilities[index].name = name;
+                tempCharacter.abilities[index].desc = desc;
+                tempCharacter.abilities[index].element = element || tempCharacter.abilities[index].element || '';
+            } else {
+                tempCharacter.abilities.push({ name, desc, fixed: false, element: element || '' });
+            }
+
+            resetFinalAbilityForm();
+            renderCharacterView(tempCharacter);
+            saveCurrentCharacterToStorage();
+        }
+
+        function editFinalAbility(index) {
+            const item = tempCharacter.abilities[index];
+            document.getElementById('finalEditAbilityIndex').value = index;
+            document.getElementById('finalNewAbilityName').value = item.name;
+            document.getElementById('finalNewAbilityDesc').value = item.desc;
+            document.getElementById('finalNewAbilityElement').value = item.element || '';
+            document.getElementById('finalCancelAbilityEdit').style.display = 'inline-block';
+        }
+
+        function resetFinalAbilityForm() {
+            document.getElementById('finalEditAbilityIndex').value = '-1';
+            document.getElementById('finalNewAbilityName').value = '';
+            document.getElementById('finalNewAbilityDesc').value = '';
+            document.getElementById('finalNewAbilityElement').value = '';
+            document.getElementById('finalCancelAbilityEdit').style.display = 'none';
+        }
+
+        function saveFinalRitual() {
+            const index = parseInt(document.getElementById('finalEditRitualIndex').value);
+            const name = document.getElementById('finalNewRitualName').value.trim();
+            const element = document.getElementById('finalNewRitualElement').value;
+            const circle = document.getElementById('finalNewRitualCircle').value.trim();
+            const range = document.getElementById('finalNewRitualRange').value.trim();
+            const desc = document.getElementById('finalNewRitualDesc').value.trim();
+            const image = document.getElementById('finalNewRitualImageBase64').value;
+
+            if (!name) return;
+            if (!element) {
+                toast('Selecione o elemento do ritual.');
+                return;
+            }
+            if (!desc) {
+                toast('A descrição é obrigatória.');
+                return;
+            }
+
+            const ritualData = { name, element, circle, range, desc, image };
+
+            if (index >= 0) {
+                tempCharacter.rituals[index] = ritualData;
+            } else {
+                tempCharacter.rituals.push(ritualData);
+            }
+
+            resetFinalRitualForm();
+            renderCharacterView(tempCharacter);
+            saveCurrentCharacterToStorage();
+        }
+
+        function editFinalRitual(index) {
+            const item = tempCharacter.rituals[index];
+            const rObj = typeof item === 'object' ? item : { name: item, element: '', circle: '', range: '', desc: '', image: '' };
+
+            document.getElementById('finalEditRitualIndex').value = index;
+            document.getElementById('finalNewRitualName').value = rObj.name || '';
+            document.getElementById('finalNewRitualElement').value = rObj.element || '';
+            document.getElementById('finalNewRitualCircle').value = rObj.circle || '';
+            document.getElementById('finalNewRitualRange').value = rObj.range || '';
+            document.getElementById('finalNewRitualDesc').value = rObj.desc || '';
+            document.getElementById('finalNewRitualImageBase64').value = rObj.image || '';
+
+            const preview = document.getElementById('finalNewRitualImagePreview');
+            if (rObj.image) {
+                preview.src = rObj.image;
+                preview.style.display = 'block';
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+
+            document.getElementById('finalCancelRitualEdit').style.display = 'inline-block';
+        }
+
+        function resetFinalRitualForm() {
+            document.getElementById('finalEditRitualIndex').value = '-1';
+            document.getElementById('finalNewRitualName').value = '';
+            document.getElementById('finalNewRitualElement').value = '';
+            document.getElementById('finalNewRitualCircle').value = '';
+            document.getElementById('finalNewRitualRange').value = '';
+            document.getElementById('finalNewRitualDesc').value = '';
+            document.getElementById('finalNewRitualImageBase64').value = '';
+            const preview = document.getElementById('finalNewRitualImagePreview');
+            preview.src = '';
+            preview.style.display = 'none';
+            document.getElementById('finalCancelRitualEdit').style.display = 'none';
+        }
+
+        function removeFinalAbility(index) {
+            tempCharacter.abilities.splice(index, 1);
+            renderCharacterView(tempCharacter);
+            saveCurrentCharacterToStorage();
+        }
+
+        function removeFinalRitual(index) {
+            tempCharacter.rituals.splice(index, 1);
+            renderCharacterView(tempCharacter);
+            saveCurrentCharacterToStorage();
+        }
+
+        function addInventoryFinal(category) {
+            let nameId, descId;
+            if (category === 'weapons') { nameId = 'finalInvWeaponName'; descId = 'finalInvWeaponDesc'; }
+            if (category === 'items') { nameId = 'finalInvItemName'; descId = 'finalInvItemDesc'; }
+            if (category === 'protections') { nameId = 'finalInvProtName'; descId = 'finalInvProtDesc'; }
+            if (category === 'others') { nameId = 'finalInvOtherName'; descId = 'finalInvOtherDesc'; }
+
+            const nameVal = document.getElementById(nameId).value.trim();
+            const descVal = document.getElementById(descId).value.trim();
+
+            if (!nameVal) return;
+            if (!descVal) {
+                toast('Aviso: É necessário incluir uma descrição para o item.');
+                return;
+            }
+
+            if (!tempCharacter.inventory) tempCharacter.inventory = { weapons: [], items: [], protections: [], others: [] };
+            tempCharacter.inventory[category].push({ name: nameVal, desc: descVal });
+
+            document.getElementById(nameId).value = '';
+            document.getElementById(descId).value = '';
+
+            renderFinalInventory();
+            saveCurrentCharacterToStorage();
+        }
+
+        function updateInventoryItemFinal(category, index, field, value) {
+            if (tempCharacter.inventory && tempCharacter.inventory[category] && tempCharacter.inventory[category][index]) {
+                tempCharacter.inventory[category][index][field] = value;
+                saveCurrentCharacterToStorage();
+            }
+        }
+
+        function removeInventoryFinal(category, index) {
+            if (tempCharacter.inventory && tempCharacter.inventory[category]) {
+                tempCharacter.inventory[category].splice(index, 1);
+                renderFinalInventory();
+                saveCurrentCharacterToStorage();
+            }
+        }
+
+        function renderFinalInventory() {
+            const categories = ['weapons', 'items', 'protections', 'others'];
+            categories.forEach(cat => {
+                const ul = document.getElementById('final' + cat.charAt(0).toUpperCase() + cat.slice(1) + 'List');
+                if (!ul) return;
+                ul.innerHTML = '';
+                const listData = tempCharacter.inventory[cat] || [];
+                listData.forEach((item, index) => {
+                    ul.innerHTML += `
+                        <li style="flex-direction: column; align-items: stretch; gap: 0.3rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <input type="text" value="${item.name}" oninput="updateInventoryItemFinal('${cat}', ${index}, 'name', this.value)" style="font-weight: bold; padding: 0.3rem; font-size: 0.85rem;">
+                                <button type="button" onclick="removeInventoryFinal('${cat}', ${index})" class="btn-delete">✕</button>
+                            </div>
+                            <textarea rows="2" oninput="updateInventoryItemFinal('${cat}', ${index}, 'desc', this.value)" style="padding: 0.3rem; font-size: 0.8rem;">${item.desc}</textarea>
+                        </li>
+                    `;
+                });
+            });
+        }
+
+        function adjustResource(type, amount) {
+            if (type === 'pv') {
+                tempCharacter.pvCurrent = Math.max(0, Math.min(tempCharacter.pvMax, tempCharacter.pvCurrent + amount));
+            } else if (type === 'pd') {
+                tempCharacter.pdCurrent = Math.max(0, Math.min(tempCharacter.pdMax, tempCharacter.pdCurrent + amount));
+            }
+            updateResourceDisplays();
+            saveCurrentCharacterToStorage();
+        }
+
+        function updateResourceDisplays() {
+            document.getElementById('viewPvDisplay').innerText = `${tempCharacter.pvCurrent} / ${tempCharacter.pvMax}`;
+            document.getElementById('viewPdDisplay').innerText = `${tempCharacter.pdCurrent} / ${tempCharacter.pdMax}`;
+        }
+
+        function updateCharTextField(field, value) {
+            tempCharacter[field] = value;
+            saveCurrentCharacterToStorage();
+        }
+
+        function updateCharacterLevel(newLvl) {
+            newLvl = parseInt(newLvl) || 1;
+            newLvl = Math.max(1, Math.min(10, newLvl));
+            tempCharacter.level = newLvl;
+            
+            if (!tempCharacter.usedUpgradeLevels) tempCharacter.usedUpgradeLevels = [];
+
+            if ([3, 6, 9].includes(newLvl) && !tempCharacter.usedUpgradeLevels.includes(newLvl)) {
+                tempCharacter.attributeUpgradeAvailable = true;
+            } else {
+                tempCharacter.attributeUpgradeAvailable = false;
+            }
+
+            updateXpDisplay();
+            checkLevel5Affinity();
+            checkAttributeUpgradePanel();
+            checkNewAbilityNotice();
+            checkNewRitualNotice();
+            checkNewSkillNotice();
+            saveCurrentCharacterToStorage();
+        }
+
+        function checkAttributeUpgradePanel() {
+            const panel = document.getElementById('attributeUpgradePanel');
+            if (tempCharacter.attributeUpgradeAvailable) {
+                panel.style.display = 'block';
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function checkNewAbilityNotice() {
+            const noticeBox = document.getElementById('newAbilityNoticeBox');
+            const noticeText = document.getElementById('newAbilityNoticeText');
+            if (!noticeBox || !noticeText) return;
+
+            if (!tempCharacter.dismissedAbilityNoticeLevels) {
+                tempCharacter.dismissedAbilityNoticeLevels = [];
+            }
+
+            const currentLvl = tempCharacter.level;
+
+            if ([3, 5, 7].includes(currentLvl) && !tempCharacter.dismissedAbilityNoticeLevels.includes(currentLvl)) {
+                noticeText.innerText = '⭐ O agente pode adicionar uma nova habilidade!';
+                noticeBox.style.display = 'flex';
+            } else if (currentLvl === 10 && !tempCharacter.dismissedAbilityNoticeLevels.includes(10)) {
+                const elemStr = tempCharacter.affinity ? ` (${tempCharacter.affinity})` : '';
+                noticeText.innerText = `⭐ Nível 10: Adicione habilidade do elemento${elemStr}!`;
+                noticeBox.style.display = 'flex';
+            } else {
+                noticeBox.style.display = 'none';
+            }
+        }
+
+        function dismissNewAbilityNotice() {
+            const noticeBox = document.getElementById('newAbilityNoticeBox');
+            if (noticeBox) {
+                noticeBox.style.display = 'none';
+            }
+            if (!tempCharacter.dismissedAbilityNoticeLevels) {
+                tempCharacter.dismissedAbilityNoticeLevels = [];
+            }
+            if (!tempCharacter.dismissedAbilityNoticeLevels.includes(tempCharacter.level)) {
+                tempCharacter.dismissedAbilityNoticeLevels.push(tempCharacter.level);
+            }
+            saveCurrentCharacterToStorage();
+        }
+
+
+        function dismissNewRitualNotice() {
+            const noticeBox = document.getElementById('newRitualNoticeBox');
+            if (noticeBox) {
+                noticeBox.style.display = 'none';
+            }
+            if (!tempCharacter.dismissedRitualNoticeLevels) {
+                tempCharacter.dismissedRitualNoticeLevels = [];
+            }
+            if (!tempCharacter.dismissedRitualNoticeLevels.includes(tempCharacter.level)) {
+                tempCharacter.dismissedRitualNoticeLevels.push(tempCharacter.level);
+            }
+            saveCurrentCharacterToStorage();
+        }
+
+        function checkNewSkillNotice() {
+            const noticeBox = document.getElementById('newSkillNoticeBox');
+            const noticeText = document.getElementById('newSkillNoticeText');
+            if (!noticeBox || !noticeText) return;
+
+            if (!tempCharacter.dismissedSkillNoticeLevels) {
+                tempCharacter.dismissedSkillNoticeLevels = [];
+            }
+
+            const currentLvl = tempCharacter.level;
+
+            if ([3, 5, 7].includes(currentLvl) && !tempCharacter.dismissedSkillNoticeLevels.includes(currentLvl)) {
+                noticeText.innerText = `⭐ Nível ${currentLvl}: Escolha 6 perícias para aumentar 1+ passo!`;
+                noticeBox.style.display = 'flex';
+            } else {
+                noticeBox.style.display = 'none';
+            }
+        }
+
+        function dismissNewSkillNotice() {
+            const noticeBox = document.getElementById('newSkillNoticeBox');
+            if (noticeBox) {
+                noticeBox.style.display = 'none';
+            }
+            if (!tempCharacter.dismissedSkillNoticeLevels) {
+                tempCharacter.dismissedSkillNoticeLevels = [];
+            }
+            if (!tempCharacter.dismissedSkillNoticeLevels.includes(tempCharacter.level)) {
+                tempCharacter.dismissedSkillNoticeLevels.push(tempCharacter.level);
+            }
+            saveCurrentCharacterToStorage();
+        }
+
+        function confirmAttributeUpgrade() {
+            const attrChoice = document.getElementById('upgradeAttrSelect').value;
+            const currentVal = tempCharacter.attributes[attrChoice] || '1d6';
+            const idx = diceOrder.indexOf(currentVal);
+            
+            if (idx >= 0 && idx < diceOrder.length - 1) {
+                tempCharacter.attributes[attrChoice] = diceOrder[idx + 1];
+                
+                if (!tempCharacter.usedUpgradeLevels) tempCharacter.usedUpgradeLevels = [];
+                if (!tempCharacter.usedUpgradeLevels.includes(tempCharacter.level)) {
+                    tempCharacter.usedUpgradeLevels.push(tempCharacter.level);
+                }
+
+                tempCharacter.attributeUpgradeAvailable = false;
+                toast(`O atributo ${attrChoice} subiu para ${tempCharacter.attributes[attrChoice]}!`);
+                renderCharacterView(tempCharacter);
+                saveCurrentCharacterToStorage();
+            } else {
+                toast('Este atributo já está no nível máximo (1d12)!');
+            }
+        }
+
+        function updateCharacterAffinity(element) {
+            tempCharacter.affinity = element;
+            applyAffinityVisuals(element);
+            
+            const selectEl = document.getElementById('affinitySelectInput');
+            if (element) {
+                selectEl.disabled = true;
+            }
+            checkNewAbilityNotice();
+            saveCurrentCharacterToStorage();
+        }
+
+        function applyAffinityVisuals(element) {
+            const container = document.getElementById('affinityCardContainer');
+            container.className = 'affinity-section';
+            
+            if (element === 'Conhecimento') {
+                container.classList.add('affinity-conhecimento');
+            } else if (element === 'Sangue') {
+                container.classList.add('affinity-sangue');
+            } else if (element === 'Energia') {
+                container.classList.add('affinity-energia');
+            } else if (element === 'Morte') {
+                container.classList.add('affinity-morte');
+            }
+        }
+
+        function checkLevel5Affinity() {
+            const container = document.getElementById('affinityCardContainer');
+            const selectEl = document.getElementById('affinitySelectInput');
+            
+            if (tempCharacter.level >= 5) {
+                container.style.display = 'block';
+                selectEl.value = tempCharacter.affinity || '';
+                applyAffinityVisuals(tempCharacter.affinity);
+                
+                if (tempCharacter.affinity) {
+                    selectEl.disabled = true;
+                } else {
+                    selectEl.disabled = false;
+                }
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        function getMaxXpForLevel(lvl) {
+            return lvl * 10;
+        }
+
+        function addXp(amount) {
+            tempCharacter.xp += amount;
+            let maxXp = getMaxXpForLevel(tempCharacter.level);
+
+            while (tempCharacter.xp >= maxXp) {
+                tempCharacter.xp -= maxXp;
+                tempCharacter.level++;
+                tempCharacter.pendingLevelPoints += 6;
+                
+                if (!tempCharacter.usedUpgradeLevels) tempCharacter.usedUpgradeLevels = [];
+                if ([3, 6, 9].includes(tempCharacter.level) && !tempCharacter.usedUpgradeLevels.includes(tempCharacter.level)) {
+                    tempCharacter.attributeUpgradeAvailable = true;
+                }
+                
+                maxXp = getMaxXpForLevel(tempCharacter.level);
+                toast(`Parabéns! O agente subiu para o Nível ${tempCharacter.level}! Você ganhou 6 pontos para distribuir entre PV ou PD máximo.`);
+                const ritualMsg = ritualNoticeMessage(tempCharacter.level);
+                if (ritualMsg) toast(ritualMsg, 6500);
+            }
+
+            updateXpDisplay();
+            checkLevelUpPanel();
+            checkLevel5Affinity();
+            checkAttributeUpgradePanel();
+            checkNewAbilityNotice();
+            checkNewRitualNotice();
+            checkNewSkillNotice();
+            saveCurrentCharacterToStorage();
+        }
+
+        function resetXp() {
+            tempCharacter.xp = 0;
+            updateXpDisplay();
+            saveCurrentCharacterToStorage();
+        }
+
+        function updateXpDisplay() {
+            const maxXp = getMaxXpForLevel(tempCharacter.level);
+            const percentage = Math.min(100, (tempCharacter.xp / maxXp) * 100);
+            
+            document.getElementById('viewLevelInput').value = tempCharacter.level;
+            document.getElementById('viewCharXpText').innerText = `XP: ${tempCharacter.xp} / ${maxXp}`;
+            document.getElementById('xpProgressFill').style.width = percentage + '%';
+        }
+
+        function checkLevelUpPanel() {
+            const panel = document.getElementById('levelUpPanel');
+            const ptsDisplay = document.getElementById('availablePointsDisplay');
+            if (tempCharacter.pendingLevelPoints > 0) {
+                panel.style.display = 'block';
+                ptsDisplay.innerText = tempCharacter.pendingLevelPoints;
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function allocateLevelPoint(type) {
+            if (tempCharacter.pendingLevelPoints <= 0) return;
+            tempCharacter.pendingLevelPoints--;
+
+            if (type === 'pv') {
+                tempCharacter.pvMax += 1;
+                tempCharacter.pvCurrent += 1;
+            } else if (type === 'pd') {
+                tempCharacter.pdMax += 1;
+                tempCharacter.pdCurrent += 1;
+            }
+
+            document.getElementById('availablePointsDisplay').innerText = tempCharacter.pendingLevelPoints;
+            updateResourceDisplays();
+            checkLevelUpPanel();
+            saveCurrentCharacterToStorage();
+        }
+
+        function confirmLevelUpPoints() {
+            tempCharacter.pendingLevelPoints = 0;
+            checkLevelUpPanel();
+            saveCurrentCharacterToStorage();
+            toast('Atributos atualizados com sucesso!');
+        }
+
+
+        function renderCharacterView(char) {
+            tempCharacter = char;
+            setLast(char.id);
+            if(!tempCharacter.level) tempCharacter.level = 1;
+            if(!tempCharacter.xp) tempCharacter.xp = 0;
+            if(!tempCharacter.pvMax) tempCharacter.pvMax = 12;
+            if(tempCharacter.pvCurrent === undefined) tempCharacter.pvCurrent = tempCharacter.pvMax;
+            if(!tempCharacter.pdMax) tempCharacter.pdMax = 8;
+            if(tempCharacter.pdCurrent === undefined) tempCharacter.pdCurrent = tempCharacter.pdMax;
+            if(!tempCharacter.pendingLevelPoints) tempCharacter.pendingLevelPoints = 0;
+            if(!tempCharacter.notes) tempCharacter.notes = '';
+            if(!tempCharacter.affinity) tempCharacter.affinity = '';
+            if(!tempCharacter.relations) tempCharacter.relations = [];
+            if(!tempCharacter.usedUpgradeLevels) tempCharacter.usedUpgradeLevels = [];
+            if(!tempCharacter.dismissedAbilityNoticeLevels) tempCharacter.dismissedAbilityNoticeLevels = [];
+            if(!tempCharacter.dismissedRitualNoticeLevels) tempCharacter.dismissedRitualNoticeLevels = [];
+            if(!tempCharacter.dismissedSkillNoticeLevels) tempCharacter.dismissedSkillNoticeLevels = [];
+            if(tempCharacter.attributeUpgradeAvailable === undefined) tempCharacter.attributeUpgradeAvailable = false;
+
+            document.getElementById('viewCharName').innerText = char.name;
+            document.getElementById('viewCharMeta').innerText = `${char.charSystem || 'Sistema'} | Vocação: ${char.vocation || 'N/A'} | Perfil: ${char.profile || 'N/A'} | NEX: ${char.nex}`;
+
+            renderViewAvatar(char);
+
+            const attrList = document.getElementById('viewAttributesList');
+            attrList.innerHTML = '';
+            for (const [k, v] of Object.entries(char.attributes || {})) {
+                attrList.innerHTML += `<div class="chip-attr"><small>${k}</small><strong>${v}</strong></div>`;
+            }
+
+            document.getElementById('viewCharHistory').value = char.history || '';
+            document.getElementById('viewCharNotes').value = char.notes || '';
+            document.getElementById('viewCharDescription').value = char.description || '';
+
+            const relUl = document.getElementById('viewRelationsList');
+            relUl.innerHTML = '';
+            (char.relations || []).forEach((rel, index) => {
+                let subHtml = '';
+                if(rel.checkedCount === 1) {
+                    subHtml = `<span class="relation-subtitle">Conhecido</span>`;
+                } else if(rel.checkedCount === 2) {
+                    subHtml = `<span class="relation-subtitle">Amigo Próximo</span>`;
+                } else if(rel.checkedCount === 3) {
+                    subHtml = `
+                        <div style="margin-top: 0.4rem;">
+                            <label style="font-size: 0.75rem;">Vínculo Profundo:</label>
+                            <select class="skill-select" onchange="updateRelationSub(${index}, this.value, true)">
+                                <option value="Melhor amigo" ${rel.customSub==='Melhor amigo'?'selected':''}>Melhor amigo</option>
+                                <option value="Irmão(a) de consideração" ${rel.customSub==='Irmão(a) de consideração'?'selected':''}>Irmão(a) de consideração</option>
+                                <option value="Irmão(a)" ${rel.customSub==='Irmão(a)'?'selected':''}>Irmão(a)</option>
+                                <option value="Namorados" ${rel.customSub==='Namorados'?'selected':''}>Namorados</option>
+                            </select>
+                        </div>
+                    `;
+                }
+
+                relUl.innerHTML += `
+                    <li style="flex-direction: column; align-items: stretch;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div class="relation-content">
+                                <strong>${rel.name}</strong>
+                                <p>${rel.desc}</p>
+                            </div>
+                            <div class="item-actions">
+                                <button type="button" class="btn-edit" onclick="editFinalRelation(${index})" title="Editar">✏️</button>
+                                <button type="button" class="btn-delete" onclick="removeRelation(${index}, true)" title="Excluir">✕</button>
+                            </div>
+                        </div>
+                        <div class="relation-circles">
+                            <div class="circle-checkbox ${rel.checkedCount >= 1 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 1, true)"></div>
+                            <div class="circle-checkbox ${rel.checkedCount >= 2 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 2, true)"></div>
+                            <div class="circle-checkbox ${rel.checkedCount >= 3 ? 'checked' : ''}" onclick="updateRelationCircles(${index}, 3, true)"></div>
+                        </div>
+                        ${subHtml}
+                    </li>
+                `;
+            });
+
+            const skillsListEdit = document.getElementById('viewSkillsListEditable');
+            skillsListEdit.innerHTML = '';
+            if (!char.skillsData) char.skillsData = {};
+            skillDefinitions.forEach(skill => {
+                const currentDie = char.skillsData[skill.name] || '1d4';
+                const attrDie = char.attributes[skill.attr] || '1d6';
+
+                let nameHTML = `<span class="skill-name">${skill.name}</span>`;
+                if (skill.isCustom) {
+                    const savedOficio = char.oficioCustom || '';
+                    nameHTML += `<input type="text" class="oficio-input" placeholder="Qual ofício?" value="${savedOficio}" oninput="tempCharacter.oficioCustom = this.value; saveCurrentCharacterToStorage();">`;
+                }
+
+                skillsListEdit.innerHTML += `
+                    <div class="skill-row">
+                        <div class="skill-name-block">${nameHTML}</div>
+                        <div class="skill-formula">
+                            <select class="skill-select" onchange="tempCharacter.skillsData['${skill.name}'] = this.value; saveCurrentCharacterToStorage();">
+                                <option value="1d4" ${currentDie === '1d4' ? 'selected' : ''}>1d4</option>
+                                <option value="1d6" ${currentDie === '1d6' ? 'selected' : ''}>1d6</option>
+                                <option value="1d8" ${currentDie === '1d8' ? 'selected' : ''}>1d8</option>
+                                <option value="1d10" ${currentDie === '1d10' ? 'selected' : ''}>1d10</option>
+                                <option value="1d12" ${currentDie === '1d12' ? 'selected' : ''}>1d12</option>
+                            </select>
+                            <span class="plus-symbol">+</span>
+                            <span class="attr-badge">${attrDie} (${skill.attr})</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const habUl = document.getElementById('viewAbilitiesList');
+            habUl.innerHTML = '';
+            (char.abilities || []).forEach((item, index) => {
+                const isFixed = (item.name === 'PRONTIDÃO' && char.profile === 'Vigilante') ||
+                                (item.name === 'ANÁLISE' && char.profile === 'Analista') || 
+                                (item.name === 'ÍMPETO' && char.profile === 'Executor');
+                const elemDisplay = item.element ? ` [${item.element}]` : '';
+                habUl.innerHTML += `
+                    <li class="${isFixed ? 'fixed-ability' : ''}">
+                        <div class="ability-content">
+                            <strong>${item.name}${elemDisplay}</strong>
+                            <p>${item.desc}</p>
+                        </div>
+                        <div class="item-actions">
+                            ${!isFixed ? `<button type="button" class="btn-edit" onclick="editFinalAbility(${index})" title="Editar">✏️</button>` : ''}
+                            ${!isFixed ? `<button type="button" class="btn-delete" onclick="removeFinalAbility(${index})" title="Excluir">✕</button>` : '<span style="font-size:0.75rem; color:var(--text-muted);">(Fixo)</span>'}
+                        </div>
+                    </li>
+                `;
+            });
+
+            const ritUl = document.getElementById('viewRitualsList');
+            ritUl.innerHTML = '';
+            (char.rituals || []).forEach((item, index) => {
+                const rObj = typeof item === 'object' ? item : { name: item, element: '', circle: '', range: '', desc: 'Sem descrição informada.', image: '' };
+                ritUl.innerHTML += `
+                    <li style="align-items: center;">
+                        ${rObj.image ? `<img src="${rObj.image}" style="width:40px; height:40px; border-radius:4px; object-fit:cover;">` : ''}
+                        <div class="ritual-content" style="flex:1;">
+                            <strong>${rObj.name}</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted); display:block;">Elemento: ${rObj.element || 'N/A'} | ${rObj.circle || ''} | ${rObj.range || ''}</span>
+                            <p>${rObj.desc}</p>
+                        </div>
+                        <div class="item-actions">
+                            <button type="button" class="btn-edit" onclick="editFinalRitual(${index})" title="Editar">✏️</button>
+                            <button type="button" class="btn-delete" onclick="removeFinalRitual(${index})" title="Excluir">✕</button>
+                        </div>
+                    </li>
+                `;
+            });
+
+            renderFinalInventory();
+            updateXpDisplay();
+            updateResourceDisplays();
+            checkLevelUpPanel();
+            checkLevel5Affinity();
+            checkAttributeUpgradePanel();
+            checkNewAbilityNotice();
+            checkNewRitualNotice();
+            checkNewSkillNotice();
+        }
+
+
+        function viewExistingCharacter(id) {
+            const characters = JSON.parse(localStorage.getItem('ordem_chars') || '[]');
+            const char = characters.find(c => c.id === id);
+            if(char) {
+                renderCharacterView(char);
+                switchView('sheet-view');
+            }
+        }
+
+        function editCharacter(id) {
+            const characters = JSON.parse(localStorage.getItem('ordem_chars') || '[]');
+            const char = characters.find(c => c.id === id);
+            if(!char) return;
+            setLast(char.id);
+
+            tempCharacter = JSON.parse(JSON.stringify(char));
+            if(!tempCharacter.skillsData) tempCharacter.skillsData = {};
+            if(!tempCharacter.oficioCustom) tempCharacter.oficioCustom = '';
+            if(!tempCharacter.abilities) tempCharacter.abilities = [];
+            if(!tempCharacter.relations) tempCharacter.relations = [];
+            if(!tempCharacter.history) tempCharacter.history = '';
+            if(!tempCharacter.notes) tempCharacter.notes = '';
+            if(!tempCharacter.description) tempCharacter.description = '';
+            if(!tempCharacter.inventory) tempCharacter.inventory = { weapons: [], items: [], protections: [], others: [] };
+            if(!tempCharacter.level) tempCharacter.level = 1;
+            if(!tempCharacter.xp) tempCharacter.xp = 0;
+            if(!tempCharacter.pvMax) tempCharacter.pvMax = 12;
+            if(tempCharacter.pvCurrent === undefined) tempCharacter.pvCurrent = tempCharacter.pvMax;
+            if(!tempCharacter.pdMax) tempCharacter.pdMax = 8;
+            if(tempCharacter.pdCurrent === undefined) tempCharacter.pdCurrent = tempCharacter.pdMax;
+            if(!tempCharacter.affinity) tempCharacter.affinity = '';
+            if(!tempCharacter.usedUpgradeLevels) tempCharacter.usedUpgradeLevels = [];
+            if(!tempCharacter.dismissedAbilityNoticeLevels) tempCharacter.dismissedAbilityNoticeLevels = [];
+            if(!tempCharacter.dismissedRitualNoticeLevels) tempCharacter.dismissedRitualNoticeLevels = [];
+            if(!tempCharacter.dismissedSkillNoticeLevels) tempCharacter.dismissedSkillNoticeLevels = [];
+            if(tempCharacter.attributeUpgradeAvailable === undefined) tempCharacter.attributeUpgradeAvailable = false;
+            
+            if(!tempCharacter.rituals) {
+                tempCharacter.rituals = [];
+            } else {
+                tempCharacter.rituals = tempCharacter.rituals.map(r => {
+                    if (typeof r === 'string') {
+                        return { name: r, element: '', circle: '', range: '', desc: 'Sem descrição informada.', image: '' };
+                    }
+                    return r;
+                });
+            }
+
+            document.getElementById('charId').value = tempCharacter.id;
+            document.getElementById('charName').value = tempCharacter.name;
+            document.getElementById('charVocation').value = tempCharacter.vocation || '';
+            document.getElementById('charProfile').value = tempCharacter.profile || '';
+            document.getElementById('charNex').value = tempCharacter.nex;
+            document.getElementById('charSystem').value = tempCharacter.charSystem || 'Sistema Híbrido';
+            
+            const imageBase64 = tempCharacter.image || '';
+            document.getElementById('charImageBase64').value = imageBase64;
+            document.getElementById('charImageAspect').value = tempCharacter.imageAspect || '1:1';
+            delete sessionOriginal.form;
+            refreshFormAvatar();
+
+            updateProfileDescription();
+
+            const attrContainer = document.getElementById('attributesContainer');
+            attrContainer.innerHTML = '';
+
+            for (const [key, value] of Object.entries(tempCharacter.attributes)) {
+                attrContainer.innerHTML += `
+                    <div class="attr-box">
+                        <h4>${key}</h4>
+                        <select name="attr_${key}">
+                            <option value="1d4" ${value==='1d4'?'selected':''}>1d4</option>
+                            <option value="1d6" ${value==='1d6'?'selected':''}>1d6</option>
+                            <option value="1d8" ${value==='1d8'?'selected':''}>1d8</option>
+                            <option value="1d10" ${value==='1d10'?'selected':''}>1d10</option>
+                            <option value="1d12" ${value==='1d12'?'selected':''}>1d12</option>
+                        </select>
+                    </div>
+                `;
+            }
+
+            switchView('sheet-1');
+        }
+
+    
+        // =====================================================================
+        //  REWORK v2: utilidades, temas, layouts, tela inicial, editor de imagem
+        // =====================================================================
+        const $ = id => document.getElementById(id);
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function getChars() { try { return JSON.parse(localStorage.getItem('ordem_chars') || '[]'); } catch (e) { return []; } }
+        function putChars(arr) {
+            try { localStorage.setItem('ordem_chars', JSON.stringify(arr)); return true; }
+            catch (e) { toast('Não foi possível salvar: o armazenamento do navegador está cheio.'); return false; }
+        }
+        function setLast(id) { try { localStorage.setItem('ordem_last', id); } catch (e) {} }
+        function getLastChar() {
+            const chars = getChars();
+            if (!chars.length) return null;
+            let id = null;
+            try { id = localStorage.getItem('ordem_last'); } catch (e) {}
+            let found = chars.find(c => c.id === id);
+            if (!found) found = chars.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[chars.length ? 0 : 0];
+            return found || null;
+        }
+        function fmtDate(ts) {
+            if (!ts) return 'sem registro';
+            const d = new Date(ts);
+            const p = n => String(n).padStart(2, '0');
+            return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        // ---------- Avisos e confirmação (substituem alert/confirm) ----------
+        function toast(msg, ms) {
+            const box = $('toastBox');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            box.appendChild(t);
+            setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 320); }, ms || (String(msg).length > 70 ? 5200 : 3200));
+        }
+        let confirmCb = null;
+        function askConfirm(msg, yesLabel, cb) {
+            $('confirmText').textContent = msg;
+            $('confirmYes').textContent = yesLabel || 'Confirmar';
+            confirmCb = cb;
+            $('confirmModal').hidden = false;
+        }
+        function closeConfirm() { $('confirmModal').hidden = true; confirmCb = null; }
+        $('confirmYes').addEventListener('click', () => { const cb = confirmCb; closeConfirm(); if (cb) cb(); });
+
+        // ---------- Temas e layouts ----------
+        const THEMES = [
+            { id: 'dourado',  name: 'Correntes do Sol',    desc: 'Dourado e preto',  sw: ['#080808', '#d4af37', '#8c6516'] },
+            { id: 'verde',    name: 'Jardim Esquecido',    desc: 'Verde e branco',   sw: ['#060d08', '#8fd19e', '#f1f8ef'] },
+            { id: 'rosa',     name: 'Crepúsculo Elétrico', desc: 'Rosa e roxo',      sw: ['#0b0714', '#ec4899', '#7c3aed'] },
+            { id: 'vermelho', name: 'Pacto de Sangue',     desc: 'Vermelho e preto', sw: ['#070304', '#e11d2e', '#7f1d1d'] },
+            { id: 'azul',     name: 'Maré Noturna',        desc: 'Azul e preto',     sw: ['#04070d', '#5aa2f5', '#1d4ed8'] },
+            { id: 'cinza',    name: 'Cinzas do Réquiem',   desc: 'Cinza e preto',    sw: ['#060607', '#d4d4d8', '#71717a'] }
+        ];
+        const LAYOUTS = [
+            { id: 'reliquario', name: 'Relicário', desc: 'Moldura de renda, banner e painéis ornamentados. Gótico vitoriano.', pv: '<div class="lp lp-rel"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>' },
+            { id: 'contrato',   name: 'Contrato',  desc: 'Filigrana nos cantos, linhas finas e estrelas. Elegante e minimalista.', pv: '<div class="lp lp-con"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>' },
+            { id: 'terminal',   name: 'Terminal',  desc: 'Janela retrô com abas, relógio e caixas de texto.', pv: '<div class="lp lp-term"><div class="bar"><i></i><i></i></div><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>' }
+        ];
+        const FONTS = [
+            { id: 'padrao',    name: 'Padrão do layout',  desc: 'A fonte original de cada layout', fam: 'inherit' },
+            { id: 'death',     name: 'Death Letter',      desc: 'Gótica pesada, estilo cartaz', fam: "'Pirata One', cursive" },
+            { id: 'graffiti',  name: 'Graffiti Estelar',  desc: 'Traço de spray com estrelas', fam: "'Sedgwick Ave Display', cursive" },
+            { id: 'gotejante', name: 'Sangue Gotejante',  desc: 'Serifada elegante pingando', fam: "'Playfair Display', serif" },
+            { id: 'vampire',   name: 'Vampire Aristocrat', desc: 'Gótica caligráfica com floreios', fam: "'UnifrakturCook', cursive" }
+        ];
+        function loadUI() {
+            let u = {};
+            try { u = JSON.parse(localStorage.getItem('ordem_ui') || '{}'); } catch (e) {}
+            if (!THEMES.some(t => t.id === u.theme)) u.theme = 'dourado';
+            if (!LAYOUTS.some(l => l.id === u.layout)) u.layout = 'reliquario';
+            if (!FONTS.some(f => f.id === u.font)) u.font = 'padrao';
+            return u;
+        }
+        let UI = loadUI();
+        function applyUI() {
+            document.body.dataset.theme = UI.theme;
+            document.body.dataset.layout = UI.layout;
+            document.body.dataset.font = UI.font;
+            try { localStorage.setItem('ordem_ui', JSON.stringify(UI)); } catch (e) {}
+        }
+        function setTheme(id) { UI.theme = id; applyUI(); renderAppearance(); toast('Tema: ' + THEMES.find(t => t.id === id).name); }
+        function setLayout(id) { UI.layout = id; applyUI(); renderAppearance(); toast('Layout: ' + LAYOUTS.find(l => l.id === id).name); }
+        function setFont(id) { UI.font = id; applyUI(); renderAppearance(); toast('Fonte: ' + FONTS.find(f => f.id === id).name); }
+        function renderAppearance() {
+            $('themeGrid').innerHTML = THEMES.map(t => `
+                <button type="button" class="theme-card ${UI.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
+                    <span class="on-mark">EM USO</span>
+                    <div class="sw"><i style="background:${t.sw[0]}"></i><i style="background:${t.sw[1]}"></i><i style="background:${t.sw[2]}"></i></div>
+                    <b>${t.name}</b><small>${t.desc}</small>
+                </button>`).join('');
+            $('layoutGrid').innerHTML = LAYOUTS.map(l => `
+                <button type="button" class="layout-card ${UI.layout === l.id ? 'on' : ''}" onclick="setLayout('${l.id}')">
+                    <span class="on-mark">EM USO</span>
+                    ${l.pv}
+                    <b>${l.name}</b><small>${l.desc}</small>
+                </button>`).join('');
+            $('fontGrid').innerHTML = FONTS.map(f => `
+                <button type="button" class="font-card ${UI.font === f.id ? 'on' : ''}" onclick="setFont('${f.id}')">
+                    <span class="on-mark">EM USO</span>
+                    <span class="sample" style="font-family:${f.fam}">Ordo Realitas</span>
+                    <b>${f.name}</b><small>${f.desc}</small>
+                </button>`).join('');
+        }
+        function tickClock() {
+            const d = new Date();
+            const m = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+            $('tabDate').textContent = m[d.getMonth()] + ' ' + d.getDate();
+            $('tabTime').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+
+        // ---------- Navegação ----------
+        function switchView(viewId) {
+            const target = $('view-' + viewId);
+            if (!target) return;
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            target.classList.add('active');
+            let navId = viewId;
+            if (viewId === 'sheet-view') navId = 'list';
+            else if (viewId.indexOf('sheet-') === 0) navId = 'systems';
+            if ($('nav-' + navId)) $('nav-' + navId).classList.add('active');
+            if (viewId === 'list') renderSavedCharacters();
+            if (viewId === 'home') renderHome();
+            if (viewId === 'appearance') renderAppearance();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------- Início: ficha mais recente ----------
+        function renderHome() {
+            const box = $('homeLast');
+            const c = getLastChar();
+            if (!c) {
+                box.innerHTML = `<div class="empty-state"><span class="tag">Ficha mais recente</span><p style="margin-top:.8rem;">Nenhuma ficha por aqui ainda.<br>Crie um agente ou importe uma ficha salva.</p>
+                    <div class="last-actions" style="justify-content:center;"><button type="button" class="btn-primary" onclick="switchView('systems')">✚ Criar ficha</button><button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">⇪ Importar</button></div></div>`;
+                return;
+            }
+            const lvl = c.level || 1, xpMax = lvl * 10;
+            const pct = (a, b) => Math.max(0, Math.min(100, b ? (a / b) * 100 : 0));
+            const pvC = c.pvCurrent === undefined ? c.pvMax : c.pvCurrent, pdC = c.pdCurrent === undefined ? c.pdMax : c.pdCurrent;
+            const meta = [c.profile, 'Nível ' + lvl, 'NEX ' + (c.nex || 1)].filter(Boolean).join(' • ');
+            box.innerHTML = `
+                <div class="last-card">
+                    <div class="avatar-frame ${c.image ? '' : 'empty'}" data-aspect="${esc(c.imageAspect || '1:1')}">
+                        ${c.image ? `<img src="${c.image}" alt="${esc(c.name)}" onclick="openFullscreenImage('home')">` : ''}
+                        <span class="ph">Sem imagem</span>
+                    </div>
+                    <div class="info">
+                        <span class="tag">Ficha mais recente</span>
+                        <h3>${esc(c.name)}</h3>
+                        <p class="meta">${esc(meta)}${c.affinity ? ' • ' + esc(c.affinity) : ''}</p>
+                        <div style="margin-top:.7rem;">
+                            <div class="mini-label"><span>PV</span><span>${pvC} / ${c.pvMax || 0}</span></div><div class="mini-bar"><i style="width:${pct(pvC, c.pvMax)}%"></i></div>
+                            <div class="mini-label"><span>PD</span><span>${pdC} / ${c.pdMax || 0}</span></div><div class="mini-bar pd"><i style="width:${pct(pdC, c.pdMax)}%"></i></div>
+                            <div class="mini-label"><span>XP</span><span>${c.xp || 0} / ${xpMax}</span></div><div class="mini-bar xp"><i style="width:${pct(c.xp || 0, xpMax)}%"></i></div>
+                        </div>
+                        <p class="meta" style="font-size:.78rem;">Atualizada em ${fmtDate(c.updatedAt)}</p>
+                        <div class="last-actions">
+                            <button type="button" class="btn-primary" onclick="viewExistingCharacter('${c.id}')">Abrir ficha</button>
+                            <button type="button" class="btn-secondary" onclick="editCharacter('${c.id}')">Editar</button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // ---------- Lista de fichas ----------
+        function renderSavedCharacters() {
+            const container = $('savedListContainer');
+            const term = (($('listSearch') || {}).value || '').trim().toLowerCase();
+            const lastId = (getLastChar() || {}).id;
+            let chars = getChars().slice().sort((a, b) => (b.id === lastId) - (a.id === lastId) || (b.updatedAt || 0) - (a.updatedAt || 0));
+            if (term) chars = chars.filter(c => [c.name, c.profile, c.vocation, c.affinity].join(' ').toLowerCase().includes(term));
+            if (!chars.length) {
+                container.innerHTML = `<div class="box empty-state">${term ? 'Nenhuma ficha encontrada para essa busca.' : 'Nenhuma ficha salva no momento.'}</div>`;
+                return;
+            }
+            container.innerHTML = chars.map(c => `
+                <div class="saved-item">
+                    <div class="saved-main" onclick="viewExistingCharacter('${c.id}')">
+                        ${c.image ? `<img class="saved-thumb" src="${c.image}" alt="">` : `<div class="saved-thumb ph">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
+                        <div>
+                            <strong>${esc(c.name)}</strong> ${c.id === lastId ? '<span class="tag" style="margin-left:.4rem;">recente</span>' : ''}
+                            <div class="meta">${esc([c.profile || 'Sem perfil', 'Nível ' + (c.level || 1), 'NEX ' + (c.nex || 1)].join(' • '))}</div>
+                            <div class="meta" style="font-size:.75rem;">Atualizada em ${fmtDate(c.updatedAt)}</div>
+                        </div>
+                    </div>
+                    <div class="saved-actions">
+                        <button type="button" onclick="viewExistingCharacter('${c.id}')">Abrir</button>
+                        <button type="button" onclick="editCharacter('${c.id}')">Editar</button>
+                        <button type="button" onclick="duplicateCharacter('${c.id}')">Duplicar</button>
+                        <button type="button" onclick="exportCharacter('${c.id}')">Exportar</button>
+                        <button type="button" class="danger" onclick="deleteCharacter('${c.id}')">Excluir</button>
+                    </div>
+                </div>`).join('');
+        }
+        function deleteCharacter(id) {
+            const c = getChars().find(x => x.id === id);
+            askConfirm(`Excluir a ficha "${c ? c.name : ''}"? Essa ação não pode ser desfeita.`, 'Excluir', () => {
+                putChars(getChars().filter(x => x.id !== id));
+                try { if (localStorage.getItem('ordem_last') === id) localStorage.removeItem('ordem_last'); } catch (e) {}
+                renderSavedCharacters(); renderHome();
+                toast('Ficha excluída.');
+            });
+        }
+        function duplicateCharacter(id) {
+            const chars = getChars();
+            const c = chars.find(x => x.id === id);
+            if (!c) return;
+            const copy = JSON.parse(JSON.stringify(c));
+            copy.id = '_' + Math.random().toString(36).substr(2, 9);
+            copy.name = c.name + ' (cópia)';
+            copy.updatedAt = Date.now();
+            chars.push(copy);
+            if (putChars(chars)) { setLast(copy.id); renderSavedCharacters(); toast('Ficha duplicada.'); }
+        }
+
+        // ---------- Exportar / importar ----------
+        function downloadJSON(obj, filename) {
+            const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        }
+        function slug(s) { return String(s || 'ficha').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase() || 'ficha'; }
+        function exportCharacter(id) {
+            const c = getChars().find(x => x.id === id);
+            if (!c) return;
+            downloadJSON({ ordem_ficha: 1, personagem: c }, `ficha_${slug(c.name)}.json`);
+            toast('Ficha exportada.');
+        }
+        function exportCurrentCharacter() { if (tempCharacter && tempCharacter.id) exportCharacter(tempCharacter.id); }
+        function exportAllCharacters() {
+            const chars = getChars();
+            if (!chars.length) { toast('Não há fichas para exportar.'); return; }
+            downloadJSON({ ordem_fichas: 1, personagens: chars }, 'fichas_correntes_do_sol.json');
+            toast(chars.length + ' ficha(s) exportada(s).');
+        }
+        function importCharacterFile(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    let incoming = [];
+                    if (Array.isArray(data)) incoming = data;
+                    else if (data.personagens) incoming = data.personagens;
+                    else if (data.personagem) incoming = [data.personagem];
+                    else if (data.id && data.name) incoming = [data];
+                    incoming = incoming.filter(c => c && c.name);
+                    if (!incoming.length) { toast('Esse arquivo não parece ser uma ficha válida.'); return; }
+                    const chars = getChars();
+                    let added = 0, lastId = null;
+                    incoming.forEach(c => {
+                        if (!c.id || chars.some(x => x.id === c.id)) {
+                            const dupe = c.id && chars.some(x => x.id === c.id);
+                            c.id = '_' + Math.random().toString(36).substr(2, 9);
+                            if (dupe) c.name = c.name + ' (importada)';
+                        }
+                        c.updatedAt = Date.now() + added;
+                        chars.push(c); added++; lastId = c.id;
+                    });
+                    if (putChars(chars)) {
+                        setLast(lastId);
+                        toast(added + ' ficha(s) importada(s).');
+                        switchView('list');
+                    }
+                } catch (err) { toast('Não consegui ler esse arquivo. Confira se é um .json de ficha.'); }
+            };
+            reader.readAsText(file);
+        }
+
+        // ---------- Salvar ----------
+        function saveCurrentCharacterToStorage() {
+            tempCharacter.updatedAt = Date.now();
+            const characters = getChars();
+            const idx = characters.findIndex(c => c.id === tempCharacter.id);
+            if (idx >= 0) {
+                characters[idx] = tempCharacter;
+                putChars(characters);
+                setLast(tempCharacter.id);
+            }
+        }
+        function finishCharacterCreation() {
+            tempCharacter.history = $('charHistory').value;
+            tempCharacter.description = $('charDescription').value;
+            if (!tempCharacter.level) tempCharacter.level = 1;
+            if (!tempCharacter.xp) tempCharacter.xp = 0;
+            tempCharacter.updatedAt = Date.now();
+            const characters = getChars();
+            const existingIndex = characters.findIndex(c => c.id === tempCharacter.id);
+            if (existingIndex >= 0) characters[existingIndex] = tempCharacter; else characters.push(tempCharacter);
+            if (!putChars(characters)) return;
+            setLast(tempCharacter.id);
+            renderCharacterView(tempCharacter);
+            switchView('sheet-view');
+            toast('Ficha salva.');
+        }
+
+        // ---------- Avatar (formulário e ficha) ----------
+        function setAvatarFrame(frameId, imgId, src, aspect) {
+            const frame = $(frameId), img = $(imgId);
+            frame.dataset.aspect = aspect || '1:1';
+            if (src) { img.src = src; frame.classList.remove('empty'); }
+            else { img.removeAttribute('src'); frame.classList.add('empty'); }
+        }
+        function refreshFormAvatar() { setAvatarFrame('charAvatarFrame', 'charAvatarPreview', $('charImageBase64').value, $('charImageAspect').value); }
+        function renderViewAvatar(char) { setAvatarFrame('viewAvatarFrame', 'viewCharImageFinal', char.image, char.imageAspect); }
+        function removeFormImage() {
+            $('charImageBase64').value = '';
+            $('charImageAspect').value = '1:1';
+            $('charImageInput').value = '';
+            delete sessionOriginal.form;
+            refreshFormAvatar();
+        }
+        function updateCropPreview() { refreshFormAvatar(); }
+        function handleImageUpload(event) { openImageEditorFromFile(event, 'form'); }
+
+        // ---------- Editor de imagem (zoom e corte) ----------
+        const sessionOriginal = {};
+        const IE = { img: null, ctx: 'form', key: 'form', aspect: '1:1', W: 0, H: 0, base: 1, zoom: 1, tx: 0, ty: 0, ptrs: new Map(), d0: 0, z0: 1 };
+        function ieKey(ctx) { return ctx === 'form' ? 'form' : (tempCharacter && tempCharacter.id) || 'view'; }
+        function openImageEditorFromFile(event, ctx) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => { sessionOriginal[ieKey(ctx)] = e.target.result; startImageEditor(e.target.result, ctx); };
+            reader.readAsDataURL(file);
+        }
+        function openImageEditor(ctx) {
+            const src = sessionOriginal[ieKey(ctx)] || (ctx === 'form' ? $('charImageBase64').value : (tempCharacter.image || ''));
+            if (!src) { (ctx === 'form' ? $('charImageInput') : $('viewImageInput')).click(); return; }
+            startImageEditor(src, ctx);
+        }
+        function startImageEditor(src, ctx) {
+            const im = new Image();
+            im.onload = () => {
+                IE.img = im; IE.ctx = ctx; IE.key = ieKey(ctx);
+                IE.aspect = (ctx === 'form' ? $('charImageAspect').value : tempCharacter.imageAspect) || '1:1';
+                const el = $('ieImg');
+                el.src = src; el.style.width = im.naturalWidth + 'px'; el.style.height = im.naturalHeight + 'px';
+                $('imgEditor').hidden = false;
+                document.body.style.overflow = 'hidden';
+                ieRelayout(true);
+            };
+            im.onerror = () => toast('Não consegui abrir essa imagem.');
+            im.src = src;
+        }
+        function ieRelayout(reset) {
+            const a = IE.aspect.split(':').map(Number), ratio = a[0] / a[1];
+            const maxW = Math.min(window.innerWidth * 0.78, 360), maxH = Math.min(window.innerHeight * 0.44, 420);
+            IE.W = Math.min(maxW, maxH * ratio); IE.H = IE.W / ratio;
+            const st = $('ieStage'); st.style.width = IE.W + 'px'; st.style.height = IE.H + 'px';
+            IE.base = Math.max(IE.W / IE.img.naturalWidth, IE.H / IE.img.naturalHeight);
+            if (reset) IE.zoom = 1;
+            document.querySelectorAll('#ieAspects button').forEach(b => b.classList.toggle('on', b.dataset.a === IE.aspect));
+            ieCenter();
+        }
+        function ieSetAspect(a) { IE.aspect = a; ieRelayout(true); }
+        function ieClamp() {
+            const s = IE.base * IE.zoom, w = IE.img.naturalWidth * s, h = IE.img.naturalHeight * s;
+            IE.tx = Math.min(0, Math.max(IE.W - w, IE.tx));
+            IE.ty = Math.min(0, Math.max(IE.H - h, IE.ty));
+        }
+        function ieRender() {
+            ieClamp();
+            $('ieImg').style.transform = `translate(${IE.tx}px, ${IE.ty}px) scale(${IE.base * IE.zoom})`;
+            $('ieZoom').value = Math.round(IE.zoom * 100);
+        }
+        function ieCenter() {
+            const s = IE.base * IE.zoom;
+            IE.tx = (IE.W - IE.img.naturalWidth * s) / 2; IE.ty = (IE.H - IE.img.naturalHeight * s) / 2;
+            ieRender();
+        }
+        function ieReset() { IE.zoom = 1; ieCenter(); }
+        function ieSetZoom(z, cx, cy) {
+            z = Math.max(1, Math.min(4, Number(z)));
+            const s0 = IE.base * IE.zoom, px = (cx - IE.tx) / s0, py = (cy - IE.ty) / s0;
+            IE.zoom = z;
+            const s1 = IE.base * z;
+            IE.tx = cx - px * s1; IE.ty = cy - py * s1;
+            ieRender();
+        }
+        function closeImageEditor() { $('imgEditor').hidden = true; document.body.style.overflow = ''; IE.ptrs.clear(); }
+        function applyImageEditor() {
+            const s = IE.base * IE.zoom;
+            const sx = -IE.tx / s, sy = -IE.ty / s, sw = IE.W / s, sh = IE.H / s;
+            const long = 640, r = IE.W / IE.H;
+            const ow = r >= 1 ? long : Math.round(long * r), oh = r >= 1 ? Math.round(long / r) : long;
+            const cv = document.createElement('canvas'); cv.width = ow; cv.height = oh;
+            const g = cv.getContext('2d');
+            g.fillStyle = '#000'; g.fillRect(0, 0, ow, oh);
+            g.drawImage(IE.img, sx, sy, sw, sh, 0, 0, ow, oh);
+            const data = cv.toDataURL('image/jpeg', 0.86);
+            if (IE.ctx === 'form') {
+                $('charImageBase64').value = data; $('charImageAspect').value = IE.aspect; refreshFormAvatar();
+            } else {
+                tempCharacter.image = data; tempCharacter.imageAspect = IE.aspect;
+                saveCurrentCharacterToStorage(); renderViewAvatar(tempCharacter);
+            }
+            closeImageEditor();
+            toast('Imagem atualizada.');
+        }
+        (function bindImageEditor() {
+            const st = $('ieStage');
+            st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); IE.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (IE.ptrs.size === 2) { const p = [...IE.ptrs.values()]; IE.d0 = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); IE.z0 = IE.zoom; } });
+            st.addEventListener('pointermove', e => {
+                if (!IE.ptrs.has(e.pointerId) || !IE.img) return;
+                const prev = IE.ptrs.get(e.pointerId);
+                if (IE.ptrs.size === 1) {
+                    IE.tx += e.clientX - prev.x; IE.ty += e.clientY - prev.y; ieRender();
+                    IE.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                } else {
+                    IE.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    const p = [...IE.ptrs.values()], d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+                    const rect = st.getBoundingClientRect();
+                    if (IE.d0 > 0) ieSetZoom(IE.z0 * d / IE.d0, (p[0].x + p[1].x) / 2 - rect.left, (p[0].y + p[1].y) / 2 - rect.top);
+                }
+            });
+            const up = e => { IE.ptrs.delete(e.pointerId); IE.d0 = 0; };
+            st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+            st.addEventListener('wheel', e => {
+                if (!IE.img) return;
+                e.preventDefault();
+                const rect = st.getBoundingClientRect();
+                ieSetZoom(IE.zoom * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - rect.left, e.clientY - rect.top);
+            }, { passive: false });
+            window.addEventListener('resize', () => { if (!$('imgEditor').hidden && IE.img) ieRelayout(false); });
+        })();
+
+        // ---------- Tela cheia ----------
+        function openFullscreenImage(ctx) {
+            let src = '';
+            if (ctx === 'form') src = $('charImageBase64').value;
+            else if (ctx === 'view') src = tempCharacter.image;
+            else if (ctx === 'home') src = (getLastChar() || {}).image;
+            if (!src) { toast('Ainda não há imagem para mostrar.'); return; }
+            const fs = $('fsViewer');
+            $('fsImg').src = src; fs.classList.remove('zoomed'); fs.hidden = false;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFullscreen() { $('fsViewer').hidden = true; document.body.style.overflow = ''; }
+        $('fsImg').addEventListener('click', e => { e.stopPropagation(); $('fsViewer').classList.toggle('zoomed'); });
+        $('fsViewer').addEventListener('click', e => { if (e.target === $('fsViewer')) closeFullscreen(); });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (!$('fsViewer').hidden) closeFullscreen();
+            else if (!$('imgEditor').hidden) closeImageEditor();
+            else if (!$('confirmModal').hidden) closeConfirm();
+        });
+
+        // ---------- Início ----------
+        applyUI();
+        tickClock(); setInterval(tickClock, 15000);
+        renderHome();
+        renderAppearance();
+
+        // ---------- Avisos de rituais por nível ----------
+        function ritualNoticeMessage(level) {
+            const unlock = { 2: '2°', 5: '3°', 8: '4°' };
+            if (unlock[level]) return '🔮 Você desbloqueou Rituais de ' + unlock[level] + ' Círculo!';
+            if (level > 2) return '🔮 Você pode adicionar um ritual novo!';
+            return null;
+        }
+        function checkNewRitualNotice() {
+            const noticeBox = $('newRitualNoticeBox'), noticeText = $('newRitualNoticeText');
+            if (!noticeBox || !noticeText) return;
+            if (!tempCharacter.dismissedRitualNoticeLevels) tempCharacter.dismissedRitualNoticeLevels = [];
+            const lvl = tempCharacter.level, msg = ritualNoticeMessage(lvl);
+            if (msg && !tempCharacter.dismissedRitualNoticeLevels.includes(lvl)) {
+                noticeText.innerText = msg;
+                noticeBox.style.display = 'flex';
+            } else {
+                noticeBox.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
